@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unofficial-site.github.io/mega-urutora-giga/sitemap.xml
