@@ -630,8 +630,9 @@
   #loader.phase2 .ld-name{ letter-spacing:.5em; transition:letter-spacing .8s ease; }
 
   
-  .hero::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(108,43,217,.07) 46px 47px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(108,43,217,.07) 46px 47px); animation:heroGrid 14s linear infinite; }
-  @keyframes heroGrid{ to{ background-position:0 46px,46px 0; } }
+  
+  .hero::after{ content:""; position:absolute; inset:-46px; pointer-events:none; opacity:.5; background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(108,43,217,.07) 46px 47px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(108,43,217,.07) 46px 47px); animation:heroGrid 14s linear infinite; will-change:transform; }
+  @keyframes heroGrid{ to{ transform:translate(46px,46px); } }
   
   .hero-orb{ position:absolute; pointer-events:none; }
   .hero-orb.o1{ width:340px; height:340px; right:-90px; top:12%;
@@ -1239,7 +1240,7 @@
      readout that stays on air even while an interlude owns the
      screen (and the header glitches out). Pure decoration. -->
 <div class="world" aria-hidden="true">
-<div class="w-gridfloor"></div>
+<div class="w-gridfloor"><i></i></div>
 <span class="w-corner tl"></span><span class="w-corner tr"></span><span class="w-corner bl"></span><span class="w-corner br"></span>
 <div class="w-rail left"><span>MEGA ULTRA GIGA — UNOFFICIAL FAN SITE</span></div>
 <div class="w-rail right"><span id="wRailCh">CH.00 TOP</span></div>
@@ -1880,6 +1881,8 @@ X POST
 
 <style>
   
+  
+  @property --p{ syntax:"<number>"; inherits:true; initial-value:1; }
   .il-pin{ position:relative; height:340svh; }
   @media (max-width:640px){ .il-pin{ height:320svh; } }
   .interlude{ --p:1; --il-fg:var(--ink-soft); position:sticky; top:0; height:100svh; overflow:hidden; }
@@ -1909,14 +1912,15 @@ X POST
     color:transparent; -webkit-text-stroke:1.5px rgba(176,128,240,.38);
     transform:translateX(calc((.5 - var(--p)) * 16%));
   }
+  
   .il-scanband{
-    position:absolute; left:0; right:0; z-index:2; height:24%; pointer-events:none;
-    top:calc(var(--p) * 100% - 24%);
+    position:absolute; left:0; right:0; top:0; z-index:2; height:24%; pointer-events:none;
+    transform:translateY(calc(var(--p) * 100svh - 24svh));
     background:linear-gradient(to top, color-mix(in srgb, var(--gold-bright) 13%, transparent), transparent);
   }
   .il-scan{
-    position:absolute; left:0; right:0; z-index:3; height:2px; pointer-events:none;
-    top:calc(var(--p) * 100%); background:var(--gold-bright);
+    position:absolute; left:0; right:0; top:0; z-index:3; height:2px; pointer-events:none;
+    transform:translateY(calc(var(--p) * 100svh)); background:var(--gold-bright);
     box-shadow:0 0 16px color-mix(in srgb, var(--gold-bright) 80%, transparent);
   }
   .il-progress{
@@ -2019,20 +2023,24 @@ X POST
   
   .world{ position:fixed; inset:0; z-index:800; pointer-events:none; }
   .w-gridfloor{
-    position:absolute; left:-14%; right:-14%; bottom:-5%; height:31%;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--lav) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--lav) 55%, transparent) 1px, transparent 1px);
-    background-size:100% 26px, 52px 100%;
+    position:absolute; left:-14%; right:-14%; bottom:-5%; height:31%; overflow:hidden;
     transform:perspective(430px) rotateX(64deg); transform-origin:50% 100%;
     opacity:.13;
     -webkit-mask-image:linear-gradient(to top, #000 52%, transparent 96%);
     mask-image:linear-gradient(to top, #000 52%, transparent 96%);
-    animation:wFloor 7s linear infinite;
   }
-  @keyframes wFloor{ to{ background-position:0 26px, 0 0; } }
+  
+  .w-gridfloor i{
+    position:absolute; left:0; right:0; top:-26px; bottom:0; display:block;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--lav) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--lav) 55%, transparent) 1px, transparent 1px);
+    background-size:100% 26px, 52px 100%;
+    animation:wFloor 7s linear infinite; will-change:transform;
+  }
+  @keyframes wFloor{ to{ transform:translateY(26px); } }
   @media (prefers-color-scheme: dark){ .w-gridfloor{ opacity:.17; } }
-  @media (max-width:640px){ .w-gridfloor{ opacity:.09; animation-duration:10s; } }
+  @media (max-width:640px){ .w-gridfloor{ opacity:.09; } .w-gridfloor i{ animation-duration:10s; } }
   
   .w-corner{ position:absolute; width:20px; height:20px; opacity:.5; border:0 solid var(--line-strong); }
   .w-corner.tl{ top:66px; left:10px; border-top-width:1.5px; border-left-width:1.5px; }
@@ -2060,12 +2068,18 @@ X POST
   body.il-active .w-hud{ border-color:var(--pop); }
   .w-hud-dot{
     width:7px; height:7px; border-radius:50%; background:var(--gold-bright); flex:none;
-    animation:wPulse 2.2s ease-out infinite;
+    position:relative;
+  }
+  
+  .w-hud-dot::after{
+    content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, color-mix(in srgb, var(--gold-bright) 55%, transparent) 0%, color-mix(in srgb, var(--gold-bright) 26%, transparent) 52%, transparent 68%);
+    animation:wPulse 2.2s ease-out infinite; will-change:transform,opacity;
   }
   @keyframes wPulse{
-    0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--gold-bright) 55%, transparent); }
-    70%{ box-shadow:0 0 0 7px transparent; }
-    100%{ box-shadow:0 0 0 0 transparent; }
+    0%{ transform:scale(.8); opacity:1; }
+    70%{ transform:scale(3); opacity:0; }
+    100%{ transform:scale(3); opacity:0; }
   }
   .w-hud-sep{ opacity:.5; }
 
@@ -3438,6 +3452,28 @@ X POST
       });
     });
   }).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+<style>
+  
+  .anim-off, .anim-off *, .anim-off::before, .anim-off::after,
+  .anim-off *::before, .anim-off *::after{ animation-play-state:paused !important; }
+  .marquee-track, .il-marquee-track, .footer-ghost span{ will-change:transform; }
+</style>
+<script>
+
+(function(){
+  "use strict";
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var targets = document.querySelectorAll(".hero, .marquee, .interlude, footer");
+  if (!targets.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      e.target.classList.toggle("anim-off", !e.isIntersecting);
+    });
+  }, { rootMargin:"160px 0px" });
+  targets.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
