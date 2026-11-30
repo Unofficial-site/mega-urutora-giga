@@ -929,8 +929,26 @@
     font-family:"DotGothic16",monospace; font-size:10.5px; letter-spacing:.26em;
     color:var(--gold-bright); border-bottom:1.5px dashed rgba(168,124,232,.5);
   }
-  .film-main{ width:min(680px,86vw); }
-  .film-main .video-ratio{ margin:12px; background:#000; }
+  .film-video{ width:min(520px,84vw); }
+  .facade{ margin:12px; display:flex; flex-direction:column; gap:12px; }
+  .facade-btn{
+    position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0;
+    border:1.5px solid rgba(168,124,232,.55); background:#000; overflow:hidden;
+  }
+  .facade-thumb{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .facade-play{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:64px; height:64px; border-radius:50%; padding-left:5px; box-sizing:border-box;
+    background:var(--pop); color:#fff; border:1.5px solid #F6F3FF;
+    box-shadow:0 0 0 6px rgba(20,16,31,.35);
+    display:flex; align-items:center; justify-content:center; font-size:21px;
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .facade-btn:hover .facade-play, .facade-btn:focus-visible .facade-play{
+    transform:translate(-50%,-50%) scale(1.12); background:var(--gold-bright); color:#14101F;
+  }
+  .facade-title{ margin:0; font-size:15px; font-weight:800; line-height:1.65; letter-spacing:.02em; }
+  .facade .video-ratio{ background:#000; }
   .film-info{ width:min(320px,78vw); }
   .film-info-body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:12px; flex:1; }
   .film-info-title{ margin:0; font-weight:800; font-size:21px; line-height:1.5; letter-spacing:.04em; }
@@ -1434,22 +1452,36 @@ X POST
 <div class="film" data-reveal>
 <div class="film-holes" aria-hidden="true"></div>
 <div class="film-rail" id="filmRail" tabindex="0" aria-label="おすすめ動画プレイリスト（横スクロール）">
-<div class="film-frame film-main">
-<div class="film-frame-tag"><span>FR.01</span><span>PLAYLIST</span></div>
-<div class="video-ratio">
-<iframe src="https://www.youtube.com/embed/videoseries?si=UTz1bYbjYekdGb9b&amp;list=PLLMULpTQYni0" title="メガ・ウルトラギガ おすすめ動画プレイリスト" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="film-frame film-video">
+<div class="film-frame-tag"><span>FR.01</span><span>VIDEO 01</span></div>
+<div class="facade" data-video="Xo8NeXL6CHo">
+<button class="facade-btn" type="button" aria-label="動画を再生：ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】">
+<img class="facade-thumb" src="https://i.ytimg.com/vi/Xo8NeXL6CHo/hqdefault.jpg" alt="ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】 のサムネイル" loading="lazy" width="480" height="360" />
+<span class="facade-play" aria-hidden="true">▶</span>
+</button>
+<p class="facade-title">ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】</p>
+</div>
+</div>
+<div class="film-frame film-video">
+<div class="film-frame-tag"><span>FR.02</span><span>VIDEO 02</span></div>
+<div class="facade" data-video="PNBqY_7DU48">
+<button class="facade-btn" type="button" aria-label="動画を再生：アカペラで【bunny girl】歌わせて頂きました">
+<img class="facade-thumb" src="https://i.ytimg.com/vi/PNBqY_7DU48/hqdefault.jpg" alt="アカペラで【bunny girl】歌わせて頂きました のサムネイル" loading="lazy" width="480" height="360" />
+<span class="facade-play" aria-hidden="true">▶</span>
+</button>
+<p class="facade-title">アカペラで【bunny girl】歌わせて頂きました</p>
 </div>
 </div>
 <div class="film-frame film-info">
-<div class="film-frame-tag"><span>FR.02</span><span>GUIDE</span></div>
+<div class="film-frame-tag"><span>FR.03</span><span>PLAYLIST</span></div>
 <div class="film-info-body">
-<p class="film-info-title">おすすめ動画<br />プレイリスト</p>
-<p class="film-info-text">おすすめ動画を集めたプレイリストです。プレイヤー右上のリストボタンから、収録動画を選んで再生できます。</p>
+<p class="film-info-title">プレイリスト<br />全体を見る</p>
+<p class="film-info-text">おすすめ動画を集めたプレイリストです。収録動画の一覧と連続再生は、YouTubeで開いて楽しめます。</p>
 <a class="film-info-link" href="https://www.youtube.com/playlist?list=PLLMULpTQYni0" target="_blank" rel="noopener noreferrer">YOUTUBEで開く →</a>
 </div>
 </div>
 <div class="film-frame film-end">
-<div class="film-frame-tag"><span>FR.03</span><span>END</span></div>
+<div class="film-frame-tag"><span>FR.04</span><span>END</span></div>
 <div class="film-end-body">
 <p class="film-end-word">END OF<br />REEL</p>
 <button class="film-rewind" id="filmRewind" type="button">◀◀ 先頭へ戻る</button>
@@ -2604,6 +2636,27 @@ X POST
   if (next) next.addEventListener("click", function(){ step(1); });
   if (rewind) rewind.addEventListener("click", function(){
     rail.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+  
+  var facades = rail.querySelectorAll(".facade");
+  Array.prototype.forEach.call(facades, function(facade){
+    var btn = facade.querySelector(".facade-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      var id = facade.getAttribute("data-video");
+      if (!id) return;
+      var title = facade.querySelector(".facade-title");
+      var ratio = document.createElement("div");
+      ratio.className = "video-ratio";
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+      f.title = title ? title.textContent : "YouTube video player";
+      f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      f.allowFullscreen = true;
+      ratio.appendChild(f);
+      facade.replaceChild(ratio, btn);
+    });
   });
   var ticking = false;
   rail.addEventListener("scroll", function(){
