@@ -21,6 +21,7 @@
 <meta property="og:description" content="321.inc所属「メガ・ウルトラギガ」の配信情報、NEWS、活動リンクや最新情報をまとめたファン運営サイト。" />
 <meta property="og:url" content="https://unofficial-site.github.io/mega-urutora-giga/" />
 <meta property="og:image" content="https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg" />
+<meta property="og:image:secure_url" content="https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -95,6 +96,7 @@
       "inLanguage": "ja",
       "isPartOf": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#website" },
       "about": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#person" },
+      "breadcrumb": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#breadcrumb" },
       "dateModified": "2026-11-30T00:00:00+09:00",
       "primaryImageOfPage": {
         "@type": "ImageObject",
@@ -108,6 +110,8 @@
       "@id": "https://unofficial-site.github.io/mega-urutora-giga/#person",
       "name": "メガ・ウルトラギガ",
       "alternateName": ["メガちゃん"],
+      "description": "321.inc所属の猫系ストリーマー。IRIAMとYouTubeを中心に配信活動を行っている。",
+      "image": "https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg",
       "jobTitle": "ストリーマー",
       "affiliation": { "@type": "Organization", "name": "321.inc" },
       "sameAs": [
@@ -122,6 +126,18 @@
       "@id": "https://unofficial-site.github.io/mega-urutora-giga/#author",
       "name": "Koqi",
       "url": "https://x.com/Koqi_otaku"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://unofficial-site.github.io/mega-urutora-giga/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/"
+        }
+      ]
     }
   ]
 }
@@ -724,6 +740,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">コンテンツへスキップ</a>
 <style>
   
   .news-grid{ display:grid; grid-template-columns:1fr; gap:26px; }
@@ -911,7 +928,7 @@
     background-size:30px 20px; background-repeat:repeat-x; background-position:center;
   }
   .film-rail{
-    display:flex; gap:14px; overflow-x:auto; overscroll-behavior-x:contain;
+    display:flex; gap:14px; overflow-x:auto; overscroll-behavior:contain;
     scroll-snap-type:x mandatory; padding:12px 14px;
     scrollbar-width:thin; scrollbar-color:var(--pop) transparent;
     -webkit-overflow-scrolling:touch;
@@ -1116,7 +1133,7 @@
 </header>
 
 <!-- Full Menu -->
-<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+<nav class="menu-overlay" id="menuOverlay" aria-hidden="true" aria-label="メインメニュー">
 <ul class="menu-list">
 <li><a href="#top" data-nav><span class="m-num">00</span><span class="m-en">TOP</span><span class="m-jp">トップ</span></a></li>
 <li><a href="#news" data-nav><span class="m-num">01</span><span class="m-en">NEWS</span><span class="m-jp">お知らせ</span></a></li>
@@ -1131,8 +1148,9 @@
 <img class="menu-logo" src="assets/rogo1.webp" alt="メガ・ウルトラギガ ロゴ" width="660" height="251" loading="lazy" decoding="async" />
 <p>MEGA ULTRA GIGA — UNOFFICIAL FAN SITE / SINCE 2025.04.22</p>
 </div>
-</div>
+</nav>
 
+<main id="main" tabindex="-1">
 <!-- Hero -->
 <section class="hero" id="top">
 <div class="hero-dots halftone" data-parallax="14" aria-hidden="true"></div>
@@ -1210,7 +1228,6 @@
 </div>
 </div>
 
-<main>
 <!-- News -->
 <section class="section" id="news">
 <div class="section-head" data-reveal data-ghost="01">
@@ -1236,7 +1253,7 @@
 </article>
 <article class="news-card" data-reveal>
 <div class="news-img contain">
-<img src="assets/newss.webp" alt="NEWSイメージ" width="640" height="640" loading="lazy" decoding="async" />
+<img src="assets/newss.webp" alt="お知らせがないことを示すプレースホルダー画像" width="640" height="640" loading="lazy" decoding="async" />
 </div>
 <div class="news-body">
 <div class="news-meta">
@@ -1317,7 +1334,7 @@ X POST
 </div>
 
 <div class="gallery">
-<div class="gallery-stage" data-reveal>
+<div class="gallery-stage" id="costumePanel" role="tabpanel" aria-label="選択中の衣装プレビュー" data-reveal>
 <div class="stage-dots halftone" aria-hidden="true"></div>
 <span class="stage-no" id="stageNo">01</span>
 <span class="stage-tag">COSTUME ARCHIVE</span>
@@ -1329,19 +1346,19 @@ X POST
 <h3>衣装アーカイブ</h3>
 <p class="g-sub">COSTUME</p>
 <div class="costume-tabs" role="tablist" aria-label="衣装切り替え">
-<button class="costume-tab" role="tab" aria-selected="true" data-costume="0">
+<button class="costume-tab" role="tab" id="costumeTab0" aria-selected="true" aria-controls="costumePanel" data-costume="0">
 <img src="assets/S25.webp" alt="" width="40" height="52" loading="lazy" decoding="async" />
 <span><span class="t-no">01</span></span>
 <span><span class="t-name">衣装 1</span></span>
 <span class="t-arrow">→</span>
 </button>
-<button class="costume-tab" role="tab" aria-selected="false" data-costume="1">
+<button class="costume-tab" role="tab" id="costumeTab1" aria-selected="false" aria-controls="costumePanel" data-costume="1">
 <img src="assets/S26.webp" alt="" width="40" height="52" loading="lazy" decoding="async" />
 <span><span class="t-no">02</span></span>
 <span><span class="t-name">衣装 2</span></span>
 <span class="t-arrow">→</span>
 </button>
-<button class="costume-tab" role="tab" aria-selected="false" data-costume="2">
+<button class="costume-tab" role="tab" id="costumeTab2" aria-selected="false" aria-controls="costumePanel" data-costume="2">
 <img src="assets/S27.webp" alt="" width="40" height="52" loading="lazy" decoding="async" />
 <span><span class="t-no">03</span></span>
 <span><span class="t-name">衣装 3</span></span>
@@ -1456,7 +1473,7 @@ X POST
 <div class="film-frame-tag"><span>FR.01</span><span>VIDEO 01</span></div>
 <div class="facade" data-video="Xo8NeXL6CHo">
 <button class="facade-btn" type="button" aria-label="動画を再生：ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】">
-<img class="facade-thumb" src="https://i.ytimg.com/vi/Xo8NeXL6CHo/hqdefault.jpg" alt="ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】 のサムネイル" loading="lazy" width="480" height="360" />
+<img class="facade-thumb" src="https://i.ytimg.com/vi/Xo8NeXL6CHo/hqdefault.jpg" alt="ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】 のサムネイル" loading="lazy" decoding="async" width="480" height="360" />
 <span class="facade-play" aria-hidden="true">▶</span>
 </button>
 <p class="facade-title">ロキ/フェレス・ステフィール＆メガ・ウルトラギガ Cover【歌ってみた】</p>
@@ -1466,7 +1483,7 @@ X POST
 <div class="film-frame-tag"><span>FR.02</span><span>VIDEO 02</span></div>
 <div class="facade" data-video="PNBqY_7DU48">
 <button class="facade-btn" type="button" aria-label="動画を再生：アカペラで【bunny girl】歌わせて頂きました">
-<img class="facade-thumb" src="https://i.ytimg.com/vi/PNBqY_7DU48/hqdefault.jpg" alt="アカペラで【bunny girl】歌わせて頂きました のサムネイル" loading="lazy" width="480" height="360" />
+<img class="facade-thumb" src="https://i.ytimg.com/vi/PNBqY_7DU48/hqdefault.jpg" alt="アカペラで【bunny girl】歌わせて頂きました のサムネイル" loading="lazy" decoding="async" width="480" height="360" />
 <span class="facade-play" aria-hidden="true">▶</span>
 </button>
 <p class="facade-title">アカペラで【bunny girl】歌わせて頂きました</p>
@@ -1475,7 +1492,7 @@ X POST
 <div class="film-frame film-info">
 <div class="film-frame-tag"><span>FR.03</span><span>PLAYLIST</span></div>
 <div class="film-info-body">
-<p class="film-info-title">プレイリスト<br />全体を見る</p>
+<h3 class="film-info-title">プレイリスト<br />全体を見る</h3>
 <p class="film-info-text">おすすめ動画を集めたプレイリストです。収録動画の一覧と連続再生は、YouTubeで開いて楽しめます。</p>
 <a class="film-info-link" href="https://www.youtube.com/playlist?list=PLLMULpTQYni0" target="_blank" rel="noopener noreferrer">YOUTUBEで開く →</a>
 </div>
@@ -1586,12 +1603,12 @@ X POST
 <span class="head-rule" aria-hidden="true"></span>
 </div>
 <div class="guide-grid">
-<div class="guide-box" data-reveal>
+<article class="guide-box" data-reveal>
 <h3>当サイトについて <span class="g-en">ABOUT THIS SITE</span></h3>
 <p>当サイトは、メガ・ウルトラギガ本人及びマネージャー様の許可を得て運営している<strong>非公式ファンサイト</strong>です。公式サイトではありません。</p>
 <p>掲載している画像・キャラクターの権利は 321.inc および各権利者に帰属します。</p>
-</div>
-<div class="guide-box" data-reveal>
+</article>
+<article class="guide-box" data-reveal>
 <h3>二次創作ガイドライン <span class="g-en">FAN WORK RULES</span></h3>
 <p>当サイトは公式の二次創作ガイドラインを支持し、遵守します。以下の利用は禁止されています。</p>
 <ul>
@@ -1599,16 +1616,16 @@ X POST
 <li><b>商用利用</b></li>
 <li><b>誹謗中傷</b>・公序良俗に反する利用</li>
 </ul>
-</div>
-<div class="guide-box" data-reveal>
+</article>
+<article class="guide-box" data-reveal>
 <h3>アクセス解析 <span class="g-en">ANALYTICS</span></h3>
 <p>当サイトでは、サイトの利用状況を把握するため Googleアナリティクス と Google Search Console を利用しています。</p>
-</div>
-<div class="guide-box" data-reveal>
+</article>
+<article class="guide-box" data-reveal>
 <h3>最終更新 <span class="g-en">LAST UPDATED</span></h3>
 <p style="font-size:20px; color:var(--ink); font-weight:900; letter-spacing:.08em;">2026年11月30日</p>
 <p>NEWS・プロフィール情報は随時更新しています。</p>
-</div>
+</article>
 </div>
 </section>
 </div>
@@ -1622,6 +1639,7 @@ X POST
 <button class="to-top" id="toTop" aria-label="トップへ戻る">↑</button>
 <p class="footer-word"><span class="visually-hidden">メガ・ウルトラギガ</span><img class="footer-logo" src="assets/rogo1.webp" alt="" width="660" height="251" loading="lazy" decoding="async" /></p>
 <p class="footer-word-en">MEGA ULTRA GIGA — UNOFFICIAL FAN SITE</p>
+<nav aria-label="フッターナビゲーション">
 <ul class="footer-nav">
 <li><a href="#news" data-nav aria-label="メガ・ウルトラギガのNEWS・お知らせへ">NEWS</a></li>
 <li><a href="#about" data-nav aria-label="メガ・ウルトラギガのプロフィール（ABOUT）へ">ABOUT</a></li>
@@ -1631,6 +1649,7 @@ X POST
 <li><a href="#links" data-nav aria-label="メガ・ウルトラギガのリンク集（LINKS）へ">LINKS</a></li>
 <li><a href="#guideline" data-nav aria-label="当サイトのガイドラインへ">GUIDELINE</a></li>
 </ul>
+</nav>
 <div class="footer-meta">
 <span>© 2026 Koqi</span>
 <span>Images &amp; Characters © 321.inc</span>
@@ -2637,6 +2656,7 @@ X POST
     rail.style.scrollSnapType = "none";
   }
   function restoreSnap(){
+    endWheelGesture(); 
     if (!snapOff) return;
     snapOff = false;
     rail.style.scrollSnapType = "";
@@ -2683,41 +2703,60 @@ X POST
     requestAnimationFrame(function(){ ticking = false; update(); });
   }, { passive:true });
   
-  var carry = 0;       
-  var carryTimer = null;
-  function dropCarryLater(){
-    if (carryTimer) clearTimeout(carryTimer);
-    carryTimer = setTimeout(function(){ carry = 0; carryTimer = null; }, 160);
+  var ptrX = null, ptrY = null;
+  function notePointer(e){
+    if (e && typeof e.clientX === "number"){ ptrX = e.clientX; ptrY = e.clientY; }
   }
-  rail.addEventListener("wheel", function(e){
-    if (e.ctrlKey) return;
-    var dy = e.deltaY, dx = e.deltaX;
-    if (!dy || Math.abs(dx) > Math.abs(dy)) return;
+  document.addEventListener("pointermove", notePointer, { passive:true });
+  document.addEventListener("mousemove", notePointer, { passive:true });
+  document.addEventListener("pointerdown", notePointer, { passive:true });
+  var wheelPos = null;   
+  var wheelTimer = null; 
+  var wheelRaf = false;
+  function applyWheelPos(){
+    if (wheelPos === null) return;
     var m = max();
-    if (m <= EPS) return; 
-    var delta = dy;
-    if (e.deltaMode === 1) delta *= 16;              
-    else if (e.deltaMode === 2) delta *= rail.clientWidth; 
-    if (!delta) return;
-    
-    if (carry && (delta > 0) !== (carry > 0)) carry = 0;
-    var sl = rail.scrollLeft;
-    var want = sl + delta + carry;
-    var target = want;
-    if (target < 0) target = 0;
-    if (target > m) target = m;
-    
-    if (Math.abs(target - sl) < 0.5) { carry = 0; return; }
-    e.preventDefault();
-    
-    suspendSnap();
-    rail.scrollLeft = target;
-    
-    if (target <= 0 || target >= m) carry = 0;
-    else carry = want - rail.scrollLeft;
-    dropCarryLater();
+    var t = wheelPos;
+    if (t < 0) t = 0;
+    if (t > m) t = m;
+    wheelPos = t;
+    rail.scrollLeft = t;
     update();
-  }, { passive:false });
+  }
+  function endWheelGesture(){
+    if (wheelTimer){ clearTimeout(wheelTimer); wheelTimer = null; }
+    applyWheelPos();     
+    wheelPos = null;
+  }
+  document.addEventListener("wheel", function(e){
+    if (e.ctrlKey) return; 
+    
+    if (document.documentElement.style.overflow === "hidden") return;
+    notePointer(e);
+    if (ptrX === null) return;
+    var r = rail.getBoundingClientRect();
+    if (ptrX < r.left || ptrX > r.right || ptrY < r.top || ptrY > r.bottom) return;
+    
+    e.preventDefault();
+    var factor = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? rail.clientWidth : 1);
+    var dx = e.deltaX * factor, dy = e.deltaY * factor;
+    var d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    if (!d) return;
+    if (wheelPos === null){
+      wheelPos = rail.scrollLeft;
+      suspendSnap();
+    }
+    var m = max();
+    wheelPos += d;
+    if (wheelPos < 0) wheelPos = 0;
+    if (wheelPos > m) wheelPos = m;
+    if (wheelTimer) clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(endWheelGesture, 220);
+    if (!wheelRaf){
+      wheelRaf = true;
+      requestAnimationFrame(function(){ wheelRaf = false; applyWheelPos(); });
+    }
+  }, { capture:true, passive:false });
   window.addEventListener("resize", update);
   update();
 })();
@@ -2874,6 +2913,23 @@ X POST
     user-select:none;
     -webkit-user-drag:none;
   }
+</style>
+<style>
+  
+  .skip-link{
+    position:fixed; top:10px; left:10px; z-index:4000;
+    width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0;
+    background:var(--paper); color:var(--ink); text-decoration:none;
+    font-size:13px; font-weight:700; letter-spacing:.08em;
+  }
+  .skip-link:focus-visible{
+    width:auto; height:auto; margin:0; padding:10px 18px; overflow:visible;
+    clip:auto; white-space:normal; border:1.5px solid var(--line-strong);
+    box-shadow:4px 4px 0 var(--lav-soft); outline:none;
+  }
+  :focus-visible{ outline:2px solid var(--pop); outline-offset:2px; }
+  #main:focus{ outline:none; }
 </style>
 <script>
 (function(){
