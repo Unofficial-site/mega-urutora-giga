@@ -156,6 +156,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://i.ytimg.com" />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{
@@ -1189,7 +1190,7 @@
 <!-- Header -->
 <header class="site-header">
 <a class="brand" href="#top" data-nav>
-<img src="assets/icon.webp" alt="" width="40" height="40" />
+<img src="assets/icon.webp" alt="" width="40" height="40" decoding="async" />
 <span>
 <span class="brand-name">メガ・ウルトラギガ</span>
 <span class="brand-sub">UNOFFICIAL FAN SITE</span>
@@ -3177,6 +3178,7 @@ X POST
     img.src = video.thumb;
     img.alt = video.title + " のサムネイル";
     img.loading = "lazy";
+    img.decoding = "async";
     img.width = 480;
     img.height = 360;
     var play = document.createElement("span");
