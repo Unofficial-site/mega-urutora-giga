@@ -2684,16 +2684,39 @@ X POST
   var timeline = document.getElementById("timeline");
   var tlFill = document.getElementById("tlFill");
   if (timeline && tlFill && !reduced) {
-    var tlTick = false;
+    
+    var TL_RATE = 1.2; 
+    var tlShown = null, tlChaseOn = false, tlLastT = 0;
+    function tlTarget(){
+      var r = timeline.getBoundingClientRect();
+      var vh = window.innerHeight;
+      return {
+        passed: Math.min(1, Math.max(0, (vh * .62 - r.top) / r.height)),
+        height: r.height
+      };
+    }
+    function tlApply(frac, height){
+      tlShown = frac;
+      tlFill.style.height = (frac * (height - 16)) + "px";
+    }
+    function tlFrame(now){
+      var dt = Math.min(100, now - tlLastT); 
+      tlLastT = now;
+      var step = TL_RATE * dt / 1000;
+      var t = tlTarget();
+      if (tlShown === null){ tlApply(t.passed, t.height); tlChaseOn = false; return; }
+      var d = t.passed - tlShown;
+      if (d === 0){ tlChaseOn = false; return; }
+      var next = Math.abs(d) <= step ? t.passed : tlShown + (d > 0 ? step : -step);
+      tlApply(next, t.height);
+      if (next !== t.passed) requestAnimationFrame(tlFrame);
+      else tlChaseOn = false;
+    }
     function tlUpdate(){
-      if (tlTick) return; tlTick = true;
-      requestAnimationFrame(function(){
-        var r = timeline.getBoundingClientRect();
-        var vh = window.innerHeight;
-        var passed = Math.min(1, Math.max(0, (vh * .62 - r.top) / r.height));
-        tlFill.style.height = (passed * (r.height - 16)) + "px";
-        tlTick = false;
-      });
+      if (tlChaseOn) return;
+      tlChaseOn = true;
+      tlLastT = performance.now();
+      requestAnimationFrame(tlFrame);
     }
     window.addEventListener("scroll", tlUpdate, { passive:true });
     window.addEventListener("resize", tlUpdate);
