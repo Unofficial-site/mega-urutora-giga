@@ -1146,13 +1146,12 @@
 <div class="grain" aria-hidden="true"></div>
 
 <!-- WORLD LAYER — the site lives inside one persistent
-     cyber-space / channel: a perspective data-grid floor, a slow
-     signal scan, HUD corner brackets, side rails and a channel
+     cyber-space / channel: a perspective data-grid floor,
+     HUD corner brackets, side rails and a channel
      readout that stays on air even while an interlude owns the
      screen (and the header glitches out). Pure decoration. -->
 <div class="world" aria-hidden="true">
 <div class="w-gridfloor"></div>
-<div class="w-scan"></div>
 <span class="w-corner tl"></span><span class="w-corner tr"></span><span class="w-corner bl"></span><span class="w-corner br"></span>
 <div class="w-rail left"><span>MEGA ULTRA GIGA — UNOFFICIAL FAN SITE</span></div>
 <div class="w-rail right"><span id="wRailCh">CH.00 TOP</span></div>
@@ -1752,7 +1751,6 @@ X POST
   html.vfast .marquee-track,
   html.vfast .il-marquee-track,
   html.vfast .footer-ghost span,
-  html.vfast .w-scan,
   html.vfast .w-gridfloor,
   html.vfast .hero::after,
   html.vfast .hero-badge,
@@ -1921,13 +1919,6 @@ X POST
   @keyframes wFloor{ to{ background-position:0 26px, 0 0; } }
   @media (prefers-color-scheme: dark){ .w-gridfloor{ opacity:.17; } }
   @media (max-width:640px){ .w-gridfloor{ opacity:.09; animation-duration:10s; } }
-  
-  .w-scan{
-    position:absolute; left:0; right:0; top:0; height:16%;
-    background:linear-gradient(to bottom, transparent, color-mix(in srgb, var(--gold-bright) 9%, transparent) 55%, color-mix(in srgb, var(--pop) 6%, transparent) 80%, transparent);
-    animation:wScan 13s linear infinite;
-  }
-  @keyframes wScan{ from{ transform:translateY(-115%); } to{ transform:translateY(730%); } }
   
   .w-corner{ position:absolute; width:20px; height:20px; opacity:.5; border:0 solid var(--line-strong); }
   .w-corner.tl{ top:66px; left:10px; border-top-width:1.5px; border-left-width:1.5px; }
