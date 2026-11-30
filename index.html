@@ -44,10 +44,14 @@
     var t = e.target;
     if (!t || t.nodeType !== 1) return;
     var attr = t.tagName === "IMG" ? "src" : (t.tagName === "LINK" ? "href" : null);
-    if (!attr || !t.dataset || t.dataset.pathFixed) return;
-    var next = altPath(t.getAttribute(attr) || "");
+    if (!attr || !t.dataset) return;
+    var cur = t.getAttribute(attr) || "";
+    
+    if (!cur || cur === t.dataset.pathFrom || cur === t.dataset.pathTo) return;
+    var next = altPath(cur);
     if (!next) return;
-    t.dataset.pathFixed = "1";
+    t.dataset.pathFrom = cur;
+    t.dataset.pathTo = next;
     t.setAttribute(attr, next);
   }, true);
 })();
@@ -694,19 +698,6 @@
     
     .copy-toast{ color:var(--ink); box-shadow:6px 6px 0 var(--lav-soft); }
     
-    footer{
-      color:var(--ink);
-      background-image:radial-gradient(circle, rgba(168,124,232,.3) 1.1px, transparent 1.3px);
-      background-size:13px 13px;
-    }
-    .footer-ghost{ border-bottom-color:rgba(64,32,160,.2); }
-    .footer-ghost span{ -webkit-text-stroke-color:rgba(108,43,217,.38); }
-    .footer-word-en{ color:var(--gold); }
-    .footer-nav a{ color:var(--ink); }
-    .footer-nav a:hover{ color:var(--pop); }
-    .footer-meta{ border-top-color:rgba(64,32,160,.25); }
-    .footer-meta a{ color:var(--deep); }
-    .to-top{ border-color:var(--line-strong); color:var(--ink); }
     
     .il-stream{
       --il-fg:#46319B; color:var(--ink);
@@ -962,6 +953,22 @@
     transition:background .25s, transform .25s;
   }
   .to-top:hover{ background:var(--pop); transform:translateY(-4px); }
+  
+  @media (prefers-color-scheme: light){
+    footer{
+      color:var(--ink);
+      background-image:radial-gradient(circle, rgba(168,124,232,.3) 1.1px, transparent 1.3px);
+      background-size:13px 13px;
+    }
+    .footer-ghost{ border-bottom-color:rgba(64,32,160,.2); }
+    .footer-ghost span{ -webkit-text-stroke-color:rgba(108,43,217,.38); }
+    .footer-word-en{ color:var(--gold); }
+    .footer-nav a{ color:var(--ink); }
+    .footer-nav a:hover{ color:var(--pop); }
+    .footer-meta{ border-top-color:rgba(64,32,160,.25); }
+    .footer-meta a{ color:var(--deep); }
+    .to-top{ border-color:var(--line-strong); color:var(--ink); }
+  }
 
   
   @media (prefers-reduced-motion: reduce){
@@ -997,7 +1004,6 @@
 <span class="ld-foil" aria-hidden="true"></span>
 <span class="ld-slices" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
-<p class="ld-name">MEGA URUTORA GIGA</p>
 <div class="ld-bar-row">
 <div class="ld-pct"><span id="ldPct">0</span><small>%</small></div>
 <div class="ld-bar-col">
