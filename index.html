@@ -1741,15 +1741,9 @@ X POST
 </style>
 <style>
   
-  .rv-quick{ animation:rvInQuick .3s cubic-bezier(.22,.8,.3,1) both !important; }
-  @keyframes rvInQuick{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
-  .section-head.rv-quick .head-rule{ animation-duration:.4s !important; }
-  .section-head.rv-quick .sec-num{ animation-duration:.3s !important; }
   .rv-snap{ animation:none !important; }
   .section-head.rv-snap .head-rule,
   .section-head.rv-snap .sec-num{ animation:none !important; }
-  html.vfast .tl-item{ transition-duration:.18s !important; }
-  html.vfast .tl-item::after{ transition-duration:.22s !important; }
   
   @media (prefers-reduced-motion: reduce){
     .tl-item, .tl-item::after{ transition:none !important; }
@@ -2384,9 +2378,8 @@ X POST
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting) {
-          e.target.classList.add("rv-play");
           
-          if (document.documentElement.classList.contains("vfast")) e.target.classList.add("rv-quick");
+          e.target.classList.add("rv-play");
           io.unobserve(e.target);
         }
       });
@@ -2726,6 +2719,7 @@ X POST
   var stageEls = Array.prototype.slice.call(document.querySelectorAll("[data-il]"));
   if (!stageEls.length) return;
   function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  var RATE = 1.2; 
   
   var scenes = stageEls.map(function(el){
     return {
@@ -2766,24 +2760,44 @@ X POST
       });
     }
   }
-  function updateOne(sc){
+  
+  function targetOf(sc){
     var vh = window.innerHeight;
     var r = sc.track.getBoundingClientRect();
-    
-    if (r.bottom <= 0){ if (sc.lastP !== 1) applyP(sc, 1); return; }
-    if (r.top >= vh){ if (sc.lastP !== 0) applyP(sc, 0); return; }
+    if (r.bottom <= 0) return { p:1, visible:false };
+    if (r.top >= vh) return { p:0, visible:false };
     var travel = r.height - vh;
-    var p = travel > 0 ? clamp01(-r.top / travel) : 1;
-    
-    if (p !== sc.lastP) applyP(sc, p);
+    return { p: travel > 0 ? clamp01(-r.top / travel) : 1, visible:true };
   }
-  var ticking = false;
-  function update(){
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function(){
-      scenes.forEach(updateOne);
-      ticking = false;
+  var chaseOn = false, lastT = 0;
+  function chaseFrame(now){
+    var dt = Math.min(100, now - lastT); 
+    lastT = now;
+    var step = RATE * dt / 1000;
+    var busy = false;
+    scenes.forEach(function(sc){
+      var t = targetOf(sc);
+      if (!t.visible){
+        
+        if (sc.lastP !== t.p) applyP(sc, t.p);
+        return;
+      }
+      if (sc.lastP === null){ applyP(sc, t.p); return; }
+      var d = t.p - sc.lastP;
+      if (d === 0) return;
+      
+      var next = Math.abs(d) <= step ? t.p : sc.lastP + (d > 0 ? step : -step);
+      applyP(sc, next);
+      if (next !== t.p) busy = true;
     });
+    if (busy) requestAnimationFrame(chaseFrame);
+    else chaseOn = false;
+  }
+  function update(){
+    if (chaseOn) return;
+    chaseOn = true;
+    lastT = performance.now();
+    requestAnimationFrame(chaseFrame);
   }
   window.addEventListener("scroll", update, { passive:true });
   window.addEventListener("resize", update);
@@ -2827,13 +2841,7 @@ X POST
 
 (function(){
   "use strict";
-  var root = document.documentElement;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var ENTER = 1.1, EXIT = 0.45; 
-  var WINDOW = 100; 
-  var fast = false;
-  var samples = []; 
-  var scrolling = false, loopOn = false, settleTimer = 0;
   var pendingReveal = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
   var timeline = document.getElementById("timeline");
   var pendingTl = timeline ? Array.prototype.slice.call(timeline.querySelectorAll(".tl-item:not(.tl-on), .tl-year:not(.tl-on)")) : [];
@@ -2850,10 +2858,9 @@ X POST
           el.classList.add("rv-play", "rv-snap");
           return false;
         }
-        if (r.top < vh && (fast || settlePass)){
+        if (settlePass && r.top < vh){
           
           el.classList.add("rv-play");
-          if (fast) el.classList.add("rv-quick");
           return false;
         }
         return true;
@@ -2887,55 +2894,20 @@ X POST
     if (covered !== active) document.body.classList.toggle("il-active", covered);
   }
 
-  function velocity(now){
-    
-    while (samples.length > 2 && samples[1].t < now - WINDOW) samples.shift();
-    if (samples.length < 2) return 0;
-    var first = samples[0], last = samples[samples.length - 1];
-    var dt = last.t - first.t;
-    if (dt < 16) return 0; 
-    return Math.abs(last.y - first.y) / dt;
-  }
-
-  function settle(){
-    if (fast){ fast = false; root.classList.remove("vfast"); }
-    samples.length = 0;
-    sweep(true);
-    headerBackstop();
-  }
-
-  function loop(){
-    var now = performance.now();
-    var y = window.scrollY || 0;
-    var last = samples[samples.length - 1];
-    if (!last || last.y !== y || now - last.t > 50){
-      samples.push({ t: now, y: y });
-    } else {
-      last.t = now; 
-    }
-    var v = velocity(now);
-    if (!fast && v > ENTER){ fast = true; root.classList.add("vfast"); }
-    else if (fast && v < EXIT){ fast = false; root.classList.remove("vfast"); }
-    sweep(false);
-    if (scrolling){ requestAnimationFrame(loop); }
-    else { loopOn = false; settle(); }
-  }
-
+  var ticking = false, settleTimer = 0;
   function onScroll(){
-    scrolling = true;
-    if (settleTimer) clearTimeout(settleTimer);
-    settleTimer = setTimeout(function(){ scrolling = false; }, 160);
-    if (!loopOn){
-      loopOn = true;
-      samples.push({ t: performance.now(), y: window.scrollY || 0 });
-      requestAnimationFrame(loop);
+    if (!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; sweep(false); });
     }
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(function(){ sweep(true); headerBackstop(); }, 160);
   }
   window.addEventListener("scroll", onScroll, { passive:true });
   window.addEventListener("resize", function(){ sweep(true); headerBackstop(); });
   if ("onscrollend" in window) window.addEventListener("scrollend", function(){
-    scrolling = false;
     if (settleTimer) clearTimeout(settleTimer);
+    sweep(true); headerBackstop();
   }, { passive:true });
   sweep(true);
 })();
