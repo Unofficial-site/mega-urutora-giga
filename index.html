@@ -396,6 +396,7 @@
   body.menu-open .menu-list li:nth-child(5) a{ transition-delay:.44s; }
   body.menu-open .menu-list li:nth-child(6) a{ transition-delay:.50s; }
   body.menu-open .menu-list li:nth-child(7) a{ transition-delay:.56s; }
+  body.menu-open .menu-list li:nth-child(8) a{ transition-delay:.62s; }
 
   
   .wipe{ position:fixed; inset:0; z-index:1500; pointer-events:none; display:flex; }
@@ -899,6 +900,68 @@
   .video-cap a{ color:var(--pop); text-decoration:none; border-bottom:1.5px solid var(--pop); padding:6px 2px; display:inline-block; }
 
   
+  #picks{ padding-top:clamp(10px,2vw,24px); }
+  
+  #picks .section-head{ flex-wrap:wrap; }
+  #picks .section-head h2 .en-big{ font-size:clamp(34px,8.6vw,88px); }
+  .film{ background:#14101F; border:1.5px solid var(--line-strong); box-shadow:12px 12px 0 var(--lav-soft); padding:10px 0; }
+  .film-holes{
+    height:20px; margin:0 12px;
+    background-image:radial-gradient(circle, rgba(246,243,255,.92) 3.4px, transparent 4.4px);
+    background-size:30px 20px; background-repeat:repeat-x; background-position:center;
+  }
+  .film-rail{
+    display:flex; gap:14px; overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; padding:12px 14px;
+    scrollbar-width:thin; scrollbar-color:var(--pop) transparent;
+    -webkit-overflow-scrolling:touch;
+  }
+  .film-rail::-webkit-scrollbar{ height:6px; }
+  .film-rail::-webkit-scrollbar-track{ background:rgba(246,243,255,.12); }
+  .film-rail::-webkit-scrollbar-thumb{ background:var(--pop); }
+  .film-rail:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:-2px; }
+  .film-frame{
+    flex:none; scroll-snap-align:start; display:flex; flex-direction:column;
+    border:1.5px solid rgba(168,124,232,.55); background:#1E1145; color:#F6F3FF;
+  }
+  .film-frame-tag{
+    display:flex; justify-content:space-between; gap:10px; padding:7px 12px;
+    font-family:"DotGothic16",monospace; font-size:10.5px; letter-spacing:.26em;
+    color:var(--gold-bright); border-bottom:1.5px dashed rgba(168,124,232,.5);
+  }
+  .film-main{ width:min(680px,86vw); }
+  .film-main .video-ratio{ margin:12px; background:#000; }
+  .film-info{ width:min(320px,78vw); }
+  .film-info-body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .film-info-title{ margin:0; font-weight:800; font-size:21px; line-height:1.5; letter-spacing:.04em; }
+  .film-info-text{ margin:0; font-size:13.5px; line-height:1.85; color:#CFC2F5; font-weight:700; }
+  .film-info-link{
+    margin-top:auto; align-self:flex-start; display:inline-block; padding:6px 2px;
+    color:var(--gold-bright); text-decoration:none; border-bottom:1.5px solid var(--gold-bright);
+    font-family:"DotGothic16",monospace; font-size:12px; letter-spacing:.18em;
+  }
+  .film-end{ width:min(240px,64vw); }
+  .film-end-body{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:18px; text-align:center; }
+  .film-end-word{ margin:0; font-family:"DotGothic16",monospace; font-size:24px; letter-spacing:.14em; line-height:1.45; }
+  .film-rewind{
+    background:transparent; border:1.5px solid var(--gold-bright); color:var(--gold-bright);
+    font-family:"DotGothic16",monospace; font-size:12px; letter-spacing:.18em; padding:10px 16px; min-height:44px;
+  }
+  .film-rewind:hover{ background:var(--gold-bright); color:#14101F; }
+  .film-ui{ display:flex; align-items:center; gap:14px; margin-top:16px; }
+  .film-btn{
+    flex:none; width:48px; height:48px; display:flex; align-items:center; justify-content:center;
+    background:transparent; border:1.5px solid var(--band-ink); color:var(--band-ink); font-size:15px;
+    transition:opacity .2s ease, background .2s ease, color .2s ease;
+  }
+  .film-btn:hover{ background:var(--band-ink); color:var(--band-bg); }
+  .film-btn.off{ opacity:.3; pointer-events:none; }
+  .film-track{ flex:1; height:5px; background:color-mix(in srgb, var(--band-ink) 30%, transparent); position:relative; }
+  .film-track i{ position:absolute; left:0; top:0; bottom:0; width:0; background:var(--pop); display:block; }
+  .film-hint{ font-family:"DotGothic16",monospace; font-size:10.5px; letter-spacing:.24em; color:var(--band-ink); white-space:nowrap; }
+  @media (max-width:520px){ .film-hint{ display:none; } }
+
+  
   .link-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
   @media (min-width:640px){ .link-grid{ grid-template-columns:1fr 1fr; } }
   @media (min-width:1024px){ .link-grid{ grid-template-columns:1fr 1fr 1fr; } }
@@ -1042,6 +1105,7 @@
 <li><a href="#about" data-nav><span class="m-num">02</span><span class="m-en">ABOUT</span><span class="m-jp">プロフィール</span></a></li>
 <li><a href="#history" data-nav><span class="m-num">03</span><span class="m-en">HISTORY</span><span class="m-jp">年表</span></a></li>
 <li><a href="#video" data-nav><span class="m-num">04</span><span class="m-en">VIDEO</span><span class="m-jp">最新動画</span></a></li>
+<li><a href="#picks" data-nav><span class="m-num">04+</span><span class="m-en">RECOMMENDED</span><span class="m-jp">おすすめ動画</span></a></li>
 <li><a href="#links" data-nav><span class="m-num">05</span><span class="m-en">LINK LIST</span><span class="m-jp">リンク集</span></a></li>
 <li><a href="#guideline" data-nav><span class="m-num">06</span><span class="m-en">GUIDELINE</span><span class="m-jp">ガイドライン</span></a></li>
 </ul>
@@ -1359,6 +1423,52 @@ X POST
 <a href="https://youtube.com/channel/UC4F7X1pAmS4yFlzOYG5G-zA?si=Ollak-W28GMutQhp" target="_blank" rel="noopener noreferrer">チャンネルを開く →</a>
 </div>
 </section>
+
+<!-- Recommended -->
+<section class="section" id="picks">
+<div class="section-head" data-reveal data-ghost="04+">
+<span class="sec-num">SEC.04+</span>
+<h2><span class="en-big">RECOMMENDED</span><span class="jp-sub">おすすめ動画</span></h2>
+<span class="head-rule" aria-hidden="true"></span>
+</div>
+<div class="film" data-reveal>
+<div class="film-holes" aria-hidden="true"></div>
+<div class="film-rail" id="filmRail" tabindex="0" aria-label="おすすめ動画プレイリスト（横スクロール）">
+<div class="film-frame film-main">
+<div class="film-frame-tag"><span>FR.01</span><span>PLAYLIST</span></div>
+<div class="video-ratio">
+<iframe src="https://www.youtube.com/embed/videoseries?si=UTz1bYbjYekdGb9b&amp;list=PLLMULpTQYni0" title="メガ・ウルトラギガ おすすめ動画プレイリスト" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+</div>
+<div class="film-frame film-info">
+<div class="film-frame-tag"><span>FR.02</span><span>GUIDE</span></div>
+<div class="film-info-body">
+<p class="film-info-title">おすすめ動画<br />プレイリスト</p>
+<p class="film-info-text">おすすめ動画を集めたプレイリストです。プレイヤー右上のリストボタンから、収録動画を選んで再生できます。</p>
+<a class="film-info-link" href="https://www.youtube.com/playlist?list=PLLMULpTQYni0" target="_blank" rel="noopener noreferrer">YOUTUBEで開く →</a>
+</div>
+</div>
+<div class="film-frame film-end">
+<div class="film-frame-tag"><span>FR.03</span><span>END</span></div>
+<div class="film-end-body">
+<p class="film-end-word">END OF<br />REEL</p>
+<button class="film-rewind" id="filmRewind" type="button">◀◀ 先頭へ戻る</button>
+</div>
+</div>
+</div>
+<div class="film-holes" aria-hidden="true"></div>
+</div>
+<div class="film-ui">
+<button class="film-btn" id="filmPrev" type="button" aria-label="前のフレームへ">◀</button>
+<div class="film-track" aria-hidden="true"><i id="filmProg"></i></div>
+<span class="film-hint">SWIPE / SCROLL ▸▸</span>
+<button class="film-btn" id="filmNext" type="button" aria-label="次のフレームへ">▶</button>
+</div>
+<div class="video-cap">
+<span>RECOMMENDED — YOUTUBE PLAYLIST</span>
+<a href="https://www.youtube.com/playlist?list=PLLMULpTQYni0" target="_blank" rel="noopener noreferrer">プレイリストを開く →</a>
+</div>
+</section>
 </div>
 
 <!-- interlude CONNECT -->
@@ -1485,6 +1595,7 @@ X POST
 <li><a href="#about" data-nav aria-label="メガ・ウルトラギガのプロフィール（ABOUT）へ">ABOUT</a></li>
 <li><a href="#history" data-nav aria-label="メガ・ウルトラギガの年表（HISTORY）へ">HISTORY</a></li>
 <li><a href="#video" data-nav aria-label="メガ・ウルトラギガの最新動画（VIDEO）へ">VIDEO</a></li>
+<li><a href="#picks" data-nav aria-label="メガ・ウルトラギガのおすすめ動画（RECOMMENDED）へ">RECOMMENDED</a></li>
 <li><a href="#links" data-nav aria-label="メガ・ウルトラギガのリンク集（LINKS）へ">LINKS</a></li>
 <li><a href="#guideline" data-nav aria-label="当サイトのガイドラインへ">GUIDELINE</a></li>
 </ul>
@@ -2428,7 +2539,8 @@ X POST
   if (!hudCh || !hudPct) return;
   var CH = {
     top:"CH.00 TOP", news:"CH.01 NEWS", about:"CH.02 ABOUT",
-    history:"CH.03 HISTORY", video:"CH.04 VIDEO", links:"CH.05 LINKS",
+    history:"CH.03 HISTORY", video:"CH.04 VIDEO", picks:"CH.04+ PICKS",
+    links:"CH.05 LINKS",
     guideline:"CH.06 GUIDELINE"
   };
   function setCh(id){
@@ -2462,6 +2574,44 @@ X POST
     if (ticking) return; ticking = true; requestAnimationFrame(pct);
   }, { passive:true });
   pct();
+})();
+</script>
+<script>
+
+(function(){
+  "use strict";
+  var rail = document.getElementById("filmRail");
+  if (!rail) return;
+  var prev = document.getElementById("filmPrev");
+  var next = document.getElementById("filmNext");
+  var prog = document.getElementById("filmProg");
+  var rewind = document.getElementById("filmRewind");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function max(){ return rail.scrollWidth - rail.clientWidth; }
+  function update(){
+    var m = max();
+    var p = m > 0 ? rail.scrollLeft / m : 0;
+    if (prog) prog.style.width = (p * 100) + "%";
+    if (prev) prev.classList.toggle("off", rail.scrollLeft <= 4);
+    if (next) next.classList.toggle("off", m <= 0 || rail.scrollLeft >= m - 4);
+  }
+  function step(dir){
+    var frame = rail.querySelector(".film-frame");
+    var w = frame ? frame.offsetWidth + 14 : rail.clientWidth * 0.8;
+    rail.scrollBy({ left: dir * w, behavior: reduced ? "auto" : "smooth" });
+  }
+  if (prev) prev.addEventListener("click", function(){ step(-1); });
+  if (next) next.addEventListener("click", function(){ step(1); });
+  if (rewind) rewind.addEventListener("click", function(){
+    rail.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+  var ticking = false;
+  rail.addEventListener("scroll", function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){ ticking = false; update(); });
+  }, { passive:true });
+  window.addEventListener("resize", update);
+  update();
 })();
 </script>
 <style>
