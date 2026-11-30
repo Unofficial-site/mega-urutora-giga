@@ -2610,6 +2610,33 @@ X POST
     if (ticking) return; ticking = true;
     requestAnimationFrame(function(){ ticking = false; update(); });
   }, { passive:true });
+  
+  var snapTimer = null;
+  rail.addEventListener("wheel", function(e){
+    if (e.ctrlKey) return;
+    var dy = e.deltaY, dx = e.deltaX;
+    if (!dy || Math.abs(dx) > Math.abs(dy)) return;
+    var m = max();
+    if (m <= 0) return;
+    var delta = dy;
+    if (e.deltaMode === 1) delta *= 16;              
+    else if (e.deltaMode === 2) delta *= rail.clientWidth; 
+    var sl = rail.scrollLeft;
+    var canMove = (delta > 0 && sl < m - 1) || (delta < 0 && sl > 1);
+    if (!canMove) return; 
+    e.preventDefault();
+    
+    rail.style.scrollSnapType = "none";
+    if (snapTimer) clearTimeout(snapTimer);
+    snapTimer = setTimeout(function(){
+      rail.style.scrollSnapType = "";
+      snapTimer = null;
+    }, 180);
+    var target = sl + delta;
+    if (target < 0) target = 0;
+    if (target > m) target = m;
+    rail.scrollLeft = target;
+  }, { passive:false });
   window.addEventListener("resize", update);
   update();
 })();
