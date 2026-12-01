@@ -737,7 +737,7 @@ X POST
 </div>
 <div class="history-more">
 <button class="history-all-btn" type="button" id="guideAllBtn" aria-haspopup="dialog">
-<span class="hab-label">サイトの仕様と方針を詳しく見る</span>
+<span class="hab-label">サイトの運営方針を詳しく見る</span>
 <span class="hab-arrow" aria-hidden="true">→</span>
 </button>
 </div>
@@ -803,23 +803,24 @@ X POST
 </div>
 </div>
 <!-- Guideline Detail (仕様・方針の詳細ビュー) -->
-<div class="history-archive guide-archive" id="guideArchive" role="dialog" aria-modal="true" aria-label="サイトの仕様と方針" aria-hidden="true">
+<div class="history-archive guide-archive" id="guideArchive" role="dialog" aria-modal="true" aria-label="サイトの運営方針" aria-hidden="true">
 <div class="ha-bar">
-<span class="ha-bar-title">GUIDELINE<span class="ha-bar-sub">SPEC &amp; POLICY</span></span>
+<span class="ha-bar-title">GUIDELINE<span class="ha-bar-sub">POLICY</span></span>
 <button class="ha-back-btn" type="button" data-guide-back><span aria-hidden="true">←</span>戻る</button>
 </div>
 <div class="ha-body guide-doc">
 <div class="section-head">
-<h2><span class="en-big">DETAILS</span><span class="jp-sub">サイトの仕様と方針</span></h2>
+<h2><span class="en-big">DETAILS</span><span class="jp-sub">サイトの運営方針</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
-<p class="guide-doc-lead">このページでは、当サイト（メガ・ウルトラギガ非公式ファンサイト）の運営方針と技術仕様を、ガイドラインの補足として詳しく説明します。本サイトは<strong>非公式のファンサイト</strong>であり、公式サイトではありません。記載内容は2026年12月1日時点のものです。</p>
+<p class="guide-doc-lead">このページでは、当サイト（メガ・ウルトラギガ非公式ファンサイト）の運営方針を、ガイドラインの補足として詳しく説明します。本サイトは<strong>非公式のファンサイト</strong>であり、公式サイトではありません。記載内容は2026年12月1日時点のものです。</p>
 
 <section class="guide-sec">
 <h3>権利処理について<span class="g-en">RIGHTS &amp; LICENSES</span></h3>
 <p>本サイトに掲載しているメガ・ウルトラギガの画像、キャラクターデザイン、ロゴ等の権利は、321.inc および各権利者に帰属します。サイトの制作者・運営者に、これらの権利が移転することはありません。</p>
 <p>本サイトは、メガ・ウルトラギガ本人およびマネージャー様の許可を得て運営している非公式ファンサイトです。公式の二次創作ガイドラインを支持し、遵守します。</p>
 <ul>
+<li>本サイトに掲載されている画像・動画等の無断転載・保存・二次配布は禁止しています。</li>
 <li>X、YouTube、IRIAM の名称・ロゴ・商標は、各権利者（X Corp.、Google LLC、株式会社IRIAM）に帰属します。本サイトではリンク先を示す目的でのみ使用しており、各サービスとの提携や推奨を示すものではありません。</li>
 <li>X のポストと YouTube の動画は、各プラットフォームが提供する公式の埋め込み機能で表示しています。埋め込みで表示されるコンテンツの権利は、各投稿者・権利者に帰属します。</li>
 <li>おすすめ動画の一覧は YouTube Data API v3 を利用して取得しています。利用にあたっては YouTube の利用規約および API サービスの規約に従います。</li>
@@ -846,7 +847,7 @@ X POST
 
 <section class="guide-sec">
 <h3>プライバシーとアクセス解析<span class="g-en">PRIVACY</span></h3>
-<p>当サイトでは、サイトの利用状況を把握するため Google アナリティクス（GA4、測定ID：G-DGVKXZB7SV）を利用しています。Google アナリティクスは Cookie を使用して、個人を特定しない形でアクセス情報を収集します。収集された情報の取り扱いは Google のポリシーに従います。</p>
+<p>当サイトでは、サイトの利用状況を把握するため Google アナリティクス（GA4）を利用しています。Google アナリティクスは Cookie を使用して、個人を特定しない形でアクセス情報を収集します。収集された情報の取り扱いは Google のポリシーに従います。</p>
 <ul>
 <li>Google のデータの取り扱いについて：<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a></li>
 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></li>
@@ -857,50 +858,9 @@ X POST
 </section>
 
 <section class="guide-sec">
-<h3>セキュリティ<span class="g-en">SECURITY</span></h3>
-<p>当サイトでは、CSP（コンテンツセキュリティポリシー）を設定し、読み込み可能なスクリプト・スタイル・画像・接続先などを、種類ごとに最小限の許可リストで制限しています。スクリプトについては、外部ファイル化したうえで配信元を限定し、ページ内に残る最小限のインラインスクリプト（画像パスのフォールバック、アクセス解析の初期設定、ローダーの監視処理、構造化データ）には、内容のハッシュ値（SHA-256）を許可リストに登録する方式を採っています。これにより、許可されていないスクリプトは実行されません。インラインのイベントハンドラ属性は全面禁止とし、すべての処理を addEventListener で登録しています。</p>
-<p>style-src の 'unsafe-inline' は、サイト内の style 属性による指定と、X の埋め込みが動的に挿入するスタイルを許容するために残しています。スクリプトについては 'unsafe-inline' を使用していません。</p>
-<p>本サイトは GitHub Pages で配信しています。GitHub Pages では任意の HTTP レスポンスヘッダーを設定できないため、CSP は meta 要素で配信しています。この方式では HSTS や frame-ancestors などヘッダー専用の機能は利用できません。その制約を踏まえ、meta 要素で実現可能な範囲の対策を実装しています。</p>
-<p>アニメーションライブラリ（GSAP）は CDN から読み込む際に SRI（Subresource Integrity）のハッシュ照合を行い、改ざんされたファイルが実行されないようにしています。</p>
-<p>掲載画像については、右クリック・長押し・ドラッグによる保存を抑止する処理を入れています。ただし、これは簡易的な抑止であり、スクリーンショットやブラウザの開発者ツールによる取得までは防ぐことができません。画像の権利は 321.inc に帰属しますので、取り扱いにはご注意ください。</p>
-<p>当サイト自体に送信フォームは設置していません（form-action 'none'）。お問い合わせは外部の Google フォームへのリンクです。</p>
-</section>
-
-<section class="guide-sec">
-<h3>アクセシビリティ仕様<span class="g-en">ACCESSIBILITY</span></h3>
-<ul>
-<li>header / nav / main / footer のランドマークでページ構造を示し、見出しは h1（ページに1つ）→ h2（セクション）→ h3（小見出し）の階層順序を守っています。本文の先頭には、主要コンテンツへ移動できるスキップリンクを設置しています。</li>
-<li>メニュー、年表アーカイブ、衣装の切り替えタブ、おすすめ動画の横スクロールレール、FAQ の開閉など、主要な操作はキーボードのみで完結できます。ダイアログ形式のビュー（年表アーカイブ・本詳細ビュー）では、開いた際にフォーカスをビュー内へ移し、Esc キーで閉じて元のボタンへフォーカスを戻します。</li>
-<li>キーボード操作時のフォーカスには、:focus-visible による輪郭表示を適用しています。</li>
-<li>本文テキストと背景のコントラストは、ライトテーマ・ダークテーマの双方で判読性を確保できる配色を基準に選定しています。テーマは端末の設定（prefers-color-scheme）に自動で追随します。</li>
-<li>端末の「視差効果を減らす」設定（prefers-reduced-motion）を尊重し、設定が有効な場合はスクロール演出やアニメーションを抑制します。</li>
-<li>画像には内容を示す alt テキストを、アイコンのみのボタンには aria-label を付与しています。年表フィルターの結果件数は aria-live で通知し、タグのコピー完了はステータス領域で知らせます。</li>
-</ul>
-</section>
-
-<section class="guide-sec">
-<h3>外部ウィジェットと表示の安定性<span class="g-en">EMBEDS &amp; STABILITY</span></h3>
-<ul>
-<li>X ポストの埋め込みは、X の公式埋め込み（widgets.js）を NEWS セクションへの接近時に遅延読み込みします。読み込みに失敗した場合や、一定時間内に表示が完了しない場合は、ポスト本文と、X 上のポストへの直接リンクを案内するフォールバック表示に切り替えます。</li>
-<li>最新動画のプレーヤーは、16:9 のアスペクト比を保った枠内に配置し、遅延読み込み（loading="lazy"）します。読み込みが完了しない場合は、YouTube チャンネルへのリンクを案内します。</li>
-<li>おすすめ動画は、サムネイルを先に表示するファサード方式で、クリック時に初めてプレーヤーを読み込みます。YouTube Data API の取得に失敗した場合は、あらかじめ用意した静的なカード表示にフォールバックします。</li>
-<li>レイアウトシフト（CLS）を抑えるため、動画枠はアスペクト比で、X の埋め込み枠は最小の高さで表示領域を先に確保しています。画像には幅と高さの属性を指定し、読み込みの前後でレイアウトがずれないようにしています。</li>
-</ul>
-</section>
-
-<section class="guide-sec">
-<h3>技術構成と保守<span class="g-en">TECHNICAL NOTES</span></h3>
-<p>本サイトは GitHub Pages 上の静的サイトで、次のファイルで構成しています。</p>
-<ul>
-<li><code>index.html</code> — ページ本体。タイトル、説明文、OGP、構造化データ（JSON-LD）、本文テキストなど、検索エンジンが読む要素はすべてこのファイルに静的に記述しています。</li>
-<li><code>style.css</code> — デザイン全体のスタイルシート。</li>
-<li><code>app.js</code> — 画面の動作を担うスクリプト（ローダー、メニュー、衣装切替、埋め込みの制御など）。機能ごとにモジュール化し、1つの機能の失敗が全体に波及しないようエラー隔離をしています。</li>
-<li><code>data.js</code> — 年表（HISTORY）の項目データとカテゴリ定義。年表の追加・修正はこのファイルで行います。</li>
-<li><code>sitemap.xml</code> / <code>robots.txt</code> — 検索エンジン向けの案内ファイル。</li>
-<li>画像ファイル（<code>S25.webp</code> など） — リポジトリ直下に配置しています。配置場所の違いによる読み込み失敗に備え、代替パスへ自動で切り替えるフォールバック処理（altPath）を入れています。</li>
-</ul>
-<p>デザインの検討にはプレビュー用のスペース（見本）を使い、公開する本番はこの GitHub 側のファイル一式です。更新時は、スクリプトの構文チェック、構造化データのパースと必須項目の確認、参照ファイル・リンクの解決確認、ローカル環境での主要機能の動作確認を行ってから公開します。</p>
-<p>本サイトの表示は、GitHub Pages、Google Fonts、YouTube、X など外部サービスの可用性にも依存します。各サービスの仕様変更や障害により、一部の表示が変わる場合があります。</p>
+<h3>技術仕様について<span class="g-en">TECHNICAL SPECIFICATIONS</span></h3>
+<p>セキュリティ、アクセシビリティ、外部ウィジェットの表示仕様、技術構成といった開発者向けの情報は、GitHub リポジトリの技術仕様書にまとめています。</p>
+<p><a href="https://github.com/Unofficial-site/mega-urutora-giga/blob/main/TECH_SPEC.md" target="_blank" rel="noopener noreferrer">技術仕様書（TECH_SPEC.md）を GitHub で見る</a></p>
 </section>
 
 <div class="ha-foot">
