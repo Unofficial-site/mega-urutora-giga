@@ -1027,6 +1027,72 @@
   .ha-foot{ margin-top:46px; display:flex; justify-content:center; }
 
   
+  .ha-filter{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0 2px; }
+  .ha-filter-label{ font-family:"DotGothic16",monospace; font-size:11px; letter-spacing:.26em; color:var(--gold); margin-right:2px; }
+  .ha-filter-btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px;
+    background:var(--card); color:var(--ink);
+    border:1.5px solid var(--line-strong); padding:9px 15px;
+    font-size:13.5px; font-weight:800; letter-spacing:.08em;
+    box-shadow:4px 4px 0 var(--lav-soft);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+  }
+  .ha-filter-btn:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--lav-soft); }
+  .ha-filter-btn .ha-f-count{
+    font-family:"DotGothic16",monospace; font-size:10px; letter-spacing:.08em; line-height:1.5;
+    background:var(--paper-3); color:var(--ink); padding:2px 7px;
+  }
+  .ha-filter-btn.active{ background:var(--deep); color:var(--paper); box-shadow:4px 4px 0 var(--pop); }
+  @media (prefers-color-scheme: dark){ .ha-filter-btn.active{ background:var(--lav); color:#150B33; } }
+  .ha-filter-btn.active .ha-f-count{ background:var(--gold-bright); color:#14101F; }
+  .ha-filter-status{ font-family:"DotGothic16",monospace; font-size:11.5px; letter-spacing:.18em; color:var(--ink-soft); margin:12px 0 0; }
+  .ha-hide{ display:none !important; }
+  .ha-year-block{ margin-top:38px; }
+  .ha-year-block:first-child{ margin-top:0; }
+  .ha-year-block .tl-year{ margin-top:0; }
+  .ha-acc-btn{
+    display:flex; align-items:center; gap:14px; width:100%; min-height:56px;
+    padding:6px 4px; background:none; border:none; font:inherit; color:inherit;
+    -webkit-text-stroke:inherit; text-align:left;
+  }
+  @media (min-width:720px){ .ha-acc-btn{ justify-content:center; } }
+  .ha-acc-icon{
+    flex:none; width:30px; height:30px; box-sizing:border-box;
+    border:1.5px solid var(--line-strong); background:var(--card); position:relative;
+    -webkit-text-stroke:0;
+  }
+  .ha-acc-icon::before, .ha-acc-icon::after{
+    content:""; position:absolute; left:50%; top:50%; background:var(--ink);
+  }
+  .ha-acc-icon::before{ width:14px; height:2.5px; transform:translate(-50%,-50%); }
+  .ha-acc-icon::after{ width:2.5px; height:14px; transform:translate(-50%,-50%) scaleY(0); transition:transform .25s ease; }
+  .ha-year-block.closed .ha-acc-icon::after{ transform:translate(-50%,-50%) scaleY(1); }
+  .ha-year-block.closed .ha-year-items{ display:none; }
+  
+  .tl-meta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; align-items:center; }
+  @media (min-width:720px){
+    .tl-meta{ justify-content:flex-end; }
+    .tl-item:nth-of-type(even) .tl-meta{ justify-content:flex-start; }
+  }
+  .tl-cat{
+    font-family:"DotGothic16",monospace; font-size:10px; letter-spacing:.2em; line-height:1.6;
+    padding:3px 9px 3px 11px; border:1.5px solid currentColor; white-space:nowrap;
+  }
+  .tl-cat.cat-rank{ color:var(--pop); }
+  .tl-cat.cat-collab{ color:var(--gold); }
+  .tl-cat.cat-event{ color:var(--lav); }
+  .tl-cat.cat-unit{ color:var(--mint); }
+  .tl-cat.cat-other{ color:var(--ink-soft); }
+  .tl-link{
+    display:inline-flex; align-items:center; gap:6px; min-height:32px; box-sizing:border-box;
+    font-family:"DotGothic16",monospace; font-size:11px; letter-spacing:.16em; line-height:1.5;
+    color:var(--pop); text-decoration:none; border:1.5px solid var(--pop); background:var(--card);
+    padding:5px 11px; white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  .tl-link:hover{ background:var(--pop); color:#fff; }
+
+  
   .video-frame{ border:1.5px solid var(--line-strong); background:var(--night); padding:10px; box-shadow:12px 12px 0 var(--lav-soft); }
   .video-ratio{ position:relative; aspect-ratio:16/9; }
   .video-ratio iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
@@ -1243,8 +1309,7 @@
 <div class="w-gridfloor"><i></i></div>
 <span class="w-corner tl"></span><span class="w-corner tr"></span><span class="w-corner bl"></span><span class="w-corner br"></span>
 <div class="w-rail left"><span>MEGA ULTRA GIGA — UNOFFICIAL FAN SITE</span></div>
-<div class="w-rail right"><span id="wRailCh">CH.00 TOP</span></div>
-<div class="w-hud" id="wHud"><span class="w-hud-dot"></span><span id="wHudCh">CH.00 TOP</span><span class="w-hud-sep">/</span><span id="wHudPct">000%</span></div>
+<div class="w-rail right"></div>
 </div>
 
 <!-- LOADER (overlay only — content below stays in the DOM for SEO;
@@ -1342,7 +1407,6 @@
 <div class="art-ring2" aria-hidden="true"></div>
 <div class="art-glow" aria-hidden="true"></div>
 <span class="af tl" aria-hidden="true"></span><span class="af tr" aria-hidden="true"></span><span class="af bl" aria-hidden="true"></span><span class="af br" aria-hidden="true"></span>
-<span class="af-tag" aria-hidden="true">CH.00</span>
 <img src="assets/S25.webp" alt="メガ・ウルトラギガ 立ち絵（衣装1）" width="1510" height="2777" fetchpriority="high" data-hero-art />
 <div class="hero-badge" aria-hidden="true">
 <svg viewBox="0 0 120 120">
@@ -1389,7 +1453,6 @@
 <!-- News -->
 <section class="section" id="news">
 <div class="section-head" data-reveal data-ghost="01">
-<span class="sec-num">SEC.01</span>
 <h2><span class="en-big">NEWS</span><span class="jp-sub">お知らせ</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1473,7 +1536,6 @@ X POST
 <div class="band">
 <section class="section" id="about">
 <div class="section-head" data-reveal data-ghost="02">
-<span class="sec-num">SEC.02</span>
 <h2><span class="en-big">ABOUT</span><span class="jp-sub">プロフィール</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1570,7 +1632,6 @@ X POST
 <!-- History -->
 <section class="section" id="history" style="padding-top:20px;">
 <div class="section-head" data-reveal data-ghost="03">
-<span class="sec-num">SEC.03</span>
 <h2><span class="en-big">HISTORY</span><span class="jp-sub">年表</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1606,7 +1667,6 @@ X POST
 <div class="band">
 <section class="section" id="video">
 <div class="section-head" data-reveal data-ghost="04">
-<span class="sec-num">SEC.04</span>
 <h2><span class="en-big">VIDEO</span><span class="jp-sub">最新動画</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1624,7 +1684,6 @@ X POST
 <!-- Recommended -->
 <section class="section" id="picks">
 <div class="section-head" data-reveal data-ghost="04+">
-<span class="sec-num">SEC.04+</span>
 <h2><span class="en-big">RECOMMENDED</span><span class="jp-sub">おすすめ動画</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1704,7 +1763,6 @@ X POST
 <!-- Links -->
 <section class="section" id="links">
 <div class="section-head" data-reveal data-ghost="05">
-<span class="sec-num">SEC.05</span>
 <h2><span class="en-big">LINK LIST</span><span class="jp-sub">リンク集</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1740,7 +1798,6 @@ X POST
 <!-- Faq -->
 <section class="section" id="faq">
 <div class="section-head" data-reveal data-ghost="06">
-<span class="sec-num">SEC.06</span>
 <h2><span class="en-big">FAQ</span><span class="jp-sub">よくある質問</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -1786,7 +1843,6 @@ X POST
 <div class="band">
 <section class="section" id="guideline">
 <div class="section-head" data-reveal data-ghost="07">
-<span class="sec-num">SEC.07</span>
 <h2><span class="en-big">GUIDELINE</span><span class="jp-sub">ガイドライン / プライバシー</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
@@ -2240,10 +2296,19 @@ X POST
 </div>
 <div class="ha-body">
 <div class="section-head" data-ghost="ALL">
-<span class="sec-num">SEC.03+</span>
 <h2><span class="en-big">ARCHIVE</span><span class="jp-sub">HISTORY 全件アーカイブ</span></h2>
 <span class="head-rule" aria-hidden="true"></span>
 </div>
+<div class="ha-filter" role="group" aria-label="HISTORYカテゴリフィルター">
+<span class="ha-filter-label">FILTER</span>
+<button type="button" class="ha-filter-btn active" data-ha-filter="all" aria-pressed="true">すべて<span class="ha-f-count" data-ha-count="all"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="rank" aria-pressed="false">ランク<span class="ha-f-count" data-ha-count="rank"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="collab" aria-pressed="false">コラボ・グッズ<span class="ha-f-count" data-ha-count="collab"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="event" aria-pressed="false">イベント<span class="ha-f-count" data-ha-count="event"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="unit" aria-pressed="false">ユニット<span class="ha-f-count" data-ha-count="unit"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="other" aria-pressed="false">その他<span class="ha-f-count" data-ha-count="other"></span></button>
+</div>
+<p class="ha-filter-status" id="haFilterStatus" aria-live="polite"></p>
 <div class="timeline ha-timeline" id="archiveTimeline"></div>
 <div class="ha-foot">
 <button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>メインに戻る</button>
@@ -2299,17 +2364,37 @@ X POST
     { date:"2026-08-04", label:"2026.08.04", text:"V LIVER祭り2026チケットページ公開" },
     { date:"2026-08-28", label:"2026.08.28", text:"Vガストコラボ" },
     { date:"2026-09-05", label:"2026.09.05", text:"V LIVER祭り2026開催" },
-    { date:"2026-10-30", label:"2026.10.30", text:"ぶいまちジョーシン コラボ" },
+    { date:"2026-10-30", label:"2026.10.30", text:"ぶいまちジョーシン コラボ", url:"https://x.com/mega_urtr/status/2114896498362314902" },
     { date:"2026-11-28", label:"2026.11.28", text:"Tetria 活動終了" }
   ];
   function yearOf(it){ return it.date.slice(0, 4); }
-  function yearChip(year){
-    var n = parseInt(year, 10) - 2024; 
-    return "YEAR " + (n < 10 ? "0" + n : String(n));
+  
+  var CATEGORIES = [
+    { id:"rank",   label:"ランク",       keys:["ランク", "入賞", "順位"] },
+    { id:"collab", label:"コラボ・グッズ", keys:["コラボ", "グッズ", "アパレル", "販売", "案件"] },
+    { id:"event",  label:"イベント",      keys:["イベント", "対抗戦", "大会", "出演", "決定戦", "開催", "祭り"] },
+    { id:"unit",   label:"ユニット",      keys:["ユニット", "チーム", "Tetria"] },
+    { id:"other",  label:"その他",       keys:[] }
+  ];
+  function categoryOf(text){
+    if (/[0-9０-９]+位/.test(text)) return CATEGORIES[0];
+    for (var i = 0; i < CATEGORIES.length - 1; i++) {
+      var ks = CATEGORIES[i].keys;
+      for (var j = 0; j < ks.length; j++) {
+        if (text.indexOf(ks[j]) !== -1) return CATEGORIES[i];
+      }
+    }
+    return CATEGORIES[CATEGORIES.length - 1];
+  }
+  function categoryLabel(id){
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].label;
+    return "";
   }
   function buildItem(it, inArchive){
+    var cat = categoryOf(it.text);
     var d = document.createElement("div");
     d.className = "tl-item" + (inArchive ? " tl-on" : "");
+    d.setAttribute("data-cat", cat.id);
     if (!inArchive) d.setAttribute("data-reveal", "");
     var t = document.createElement("time");
     t.className = "tl-date";
@@ -2320,25 +2405,93 @@ X POST
     p.textContent = it.text;
     d.appendChild(t);
     d.appendChild(p);
+    if (inArchive || it.url) {
+      var meta = document.createElement("div");
+      meta.className = "tl-meta";
+      if (inArchive) {
+        var chip = document.createElement("span");
+        chip.className = "tl-cat cat-" + cat.id;
+        chip.textContent = cat.label;
+        meta.appendChild(chip);
+      }
+      if (it.url) {
+        
+        var a = document.createElement("a");
+        a.className = "tl-link";
+        a.href = it.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = it.url.indexOf("x.com/") !== -1 ? "↗ Xのポスト" : "↗ 関連リンク";
+        a.setAttribute("aria-label", it.text + " の関連リンク（外部サイト）");
+        meta.appendChild(a);
+      }
+      d.appendChild(meta);
+    }
     return d;
   }
-  function buildYear(year, inArchive){
+  function buildYear(year, count, inArchive){
     var h = document.createElement("h3");
     h.className = "tl-year" + (inArchive ? " tl-on" : "");
     if (!inArchive) h.setAttribute("data-reveal", "");
-    h.appendChild(document.createTextNode(year));
+    h.appendChild(document.createTextNode(year + "年"));
     var s = document.createElement("span");
     s.className = "yr-chip";
-    s.textContent = yearChip(year);
+    s.textContent = count + "件";
     h.appendChild(s);
     return h;
   }
   function renderInto(container, items, inArchive){
+    
+    var counts = {};
+    HISTORY_ITEMS.forEach(function(it){ var y = yearOf(it); counts[y] = (counts[y] || 0) + 1; });
     var lastYear = null;
     items.forEach(function(it){
       var y = yearOf(it);
-      if (y !== lastYear) { container.appendChild(buildYear(y, inArchive)); lastYear = y; }
+      if (y !== lastYear) { container.appendChild(buildYear(y, counts[y], inArchive)); lastYear = y; }
       container.appendChild(buildItem(it, inArchive));
+    });
+  }
+  
+  function renderArchive(container, items){
+    var years = [], groups = {};
+    items.forEach(function(it){
+      var y = yearOf(it);
+      if (!groups[y]) { groups[y] = []; years.push(y); }
+      groups[y].push(it);
+    });
+    years.forEach(function(y, yi){
+      var block = document.createElement("div");
+      block.className = "ha-year-block" + (yi === 0 ? "" : " closed");
+      block.setAttribute("data-year", y);
+      var h = document.createElement("h3");
+      h.className = "tl-year tl-on";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ha-acc-btn";
+      btn.setAttribute("aria-expanded", yi === 0 ? "true" : "false");
+      var lab = document.createElement("span");
+      lab.className = "ha-year-label";
+      lab.textContent = y + "年";
+      var chip = document.createElement("span");
+      chip.className = "yr-chip";
+      chip.textContent = groups[y].length + "件";
+      var icon = document.createElement("span");
+      icon.className = "ha-acc-icon";
+      icon.setAttribute("aria-hidden", "true");
+      btn.appendChild(lab);
+      btn.appendChild(chip);
+      btn.appendChild(icon);
+      btn.addEventListener("click", function(){
+        var closed = block.classList.toggle("closed");
+        btn.setAttribute("aria-expanded", closed ? "false" : "true");
+      });
+      h.appendChild(btn);
+      var wrap = document.createElement("div");
+      wrap.className = "ha-year-items";
+      groups[y].forEach(function(it){ wrap.appendChild(buildItem(it, true)); });
+      block.appendChild(h);
+      block.appendChild(wrap);
+      container.appendChild(block);
     });
   }
   
@@ -2348,12 +2501,68 @@ X POST
   var mainTimeline = document.getElementById("timeline");
   if (mainTimeline) renderInto(mainTimeline, byNewest.slice(0, 10), false);
   var archiveTimeline = document.getElementById("archiveTimeline");
-  if (archiveTimeline) renderInto(archiveTimeline, byNewest, true);
+  if (archiveTimeline) renderArchive(archiveTimeline, byNewest);
   var totalLabel = "全" + HISTORY_ITEMS.length + "件";
   var btnCount = document.getElementById("historyCount");
   if (btnCount) btnCount.textContent = totalLabel;
   var barCount = document.getElementById("haCount");
   if (barCount) barCount.textContent = totalLabel;
+
+  
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-ha-filter]"));
+  var filterStatus = document.getElementById("haFilterStatus");
+  (function fillFilterCounts(){
+    var counts = { all: HISTORY_ITEMS.length };
+    HISTORY_ITEMS.forEach(function(it){
+      var id = categoryOf(it.text).id;
+      counts[id] = (counts[id] || 0) + 1;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ha-count]"), function(el){
+      var id = el.getAttribute("data-ha-count");
+      el.textContent = (counts[id] || 0) + "件";
+    });
+  })();
+  function setBlockOpen(block, open){
+    block.classList.toggle("closed", !open);
+    var b = block.querySelector(".ha-acc-btn");
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function applyFilter(id, resetAccordion){
+    filterBtns.forEach(function(btn){
+      var on = btn.getAttribute("data-ha-filter") === id;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var shown = 0;
+    if (archiveTimeline) {
+      Array.prototype.forEach.call(archiveTimeline.querySelectorAll(".ha-year-block"), function(block, bi){
+        var vis = 0;
+        Array.prototype.forEach.call(block.querySelectorAll(".tl-item"), function(item){
+          var hit = id === "all" || item.getAttribute("data-cat") === id;
+          item.classList.toggle("ha-hide", !hit);
+          if (hit) vis++;
+        });
+        block.classList.toggle("ha-hide", vis === 0);
+        if (vis > 0) {
+          if (id !== "all") setBlockOpen(block, true);
+          else if (resetAccordion) setBlockOpen(block, bi === 0);
+        }
+        shown += vis;
+      });
+    }
+    if (filterStatus) {
+      filterStatus.textContent = id === "all"
+        ? "全" + HISTORY_ITEMS.length + "件を表示中"
+        : "「" + categoryLabel(id) + "」" + shown + "件を表示中";
+    }
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-ha-filter");
+      applyFilter(id, id === "all");
+    });
+  });
+  applyFilter("all", true);
 
   
   var view = document.getElementById("historyArchive");
@@ -2363,6 +2572,7 @@ X POST
     view.classList.toggle("open", open);
     view.setAttribute("aria-hidden", open ? "false" : "true");
     if (open) {
+      applyFilter("all", true); 
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       view.scrollTop = 0;
@@ -3075,54 +3285,6 @@ X POST
     sweep(true); headerBackstop();
   }, { passive:true });
   sweep(true);
-})();
-</script>
-<script>
-
-(function(){
-  "use strict";
-  var hudCh = document.getElementById("wHudCh");
-  var railCh = document.getElementById("wRailCh");
-  var hudPct = document.getElementById("wHudPct");
-  var hud = document.getElementById("wHud");
-  if (!hudCh || !hudPct) return;
-  var CH = {
-    top:"CH.00 TOP", news:"CH.01 NEWS", about:"CH.02 ABOUT",
-    history:"CH.03 HISTORY", video:"CH.04 VIDEO", picks:"CH.04+ PICKS",
-    links:"CH.05 LINKS", faq:"CH.06 FAQ",
-    guideline:"CH.07 GUIDELINE"
-  };
-  function setCh(id){
-    var label = CH[id]; if (!label) return;
-    hudCh.textContent = label;
-    if (railCh) railCh.textContent = label;
-  }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) setCh(e.target.id); });
-    }, { rootMargin:"-42% 0px -42% 0px" });
-    Object.keys(CH).forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    var foot = document.querySelector("footer");
-    if (foot && hud) {
-      new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ hud.classList.toggle("dim", e.isIntersecting); });
-      }, { threshold:.06 }).observe(foot);
-    }
-  }
-  var ticking = false;
-  function pct(){
-    ticking = false;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.round((window.scrollY || 0) / max * 100) : 0;
-    hudPct.textContent = ("00" + Math.min(100, Math.max(0, p))).slice(-3) + "%";
-  }
-  window.addEventListener("scroll", function(){
-    if (ticking) return; ticking = true; requestAnimationFrame(pct);
-  }, { passive:true });
-  pct();
 })();
 </script>
 <script>
