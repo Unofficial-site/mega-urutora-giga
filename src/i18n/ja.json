@@ -1,0 +1,42 @@
+{
+  "header": {
+    "brandName": "メガ・ウルトラギガ",
+    "brandSub": "UNOFFICIAL FAN SITE",
+    "brandLogoAlt": "メガ・ウルトラギガ ロゴ",
+    "menuOpenLabel": "メニューを開く",
+    "menuText": "MENU"
+  },
+  "nav": [
+    { "href": "#top", "num": "00", "en": "TOP", "jp": "トップ" },
+    { "href": "#news", "num": "01", "en": "NEWS", "jp": "お知らせ" },
+    { "href": "#about", "num": "02", "en": "ABOUT", "jp": "プロフィール" },
+    { "href": "#history", "num": "03", "en": "HISTORY", "jp": "年表" },
+    { "href": "#video", "num": "04", "en": "VIDEO", "jp": "最新動画" },
+    { "href": "#picks", "num": "04+", "en": "RECOMMENDED", "jp": "おすすめ動画" },
+    { "href": "#links", "num": "05", "en": "LINK LIST", "jp": "リンク集" },
+    { "href": "#faq", "num": "06", "en": "FAQ", "jp": "よくある質問" },
+    { "href": "#guideline", "num": "07", "en": "GUIDELINE", "jp": "ガイドライン" }
+  ],
+  "menu": {
+    "ariaLabel": "メインメニュー",
+    "footNote": "MEGA ULTRA GIGA — UNOFFICIAL FAN SITE / SINCE 2025.04.22"
+  },
+  "common": {
+    "back": "戻る",
+    "backToMain": "メインに戻る"
+  },
+  "history": {
+    "viewAll": "HISTORYをすべて見る"
+  },
+  "cookie": {
+    "ariaLabel": "Cookie の利用について",
+    "textBefore": "当サイトでは、サイトの利用状況を把握するため Google アナリティクス（Cookie）を使用しています。詳細は",
+    "linkText": "ガイドライン（プライバシー）",
+    "textAfter": "をご覧ください。",
+    "deny": "同意しない",
+    "accept": "同意する"
+  },
+  "footer": {
+    "toTopLabel": "トップへ戻る"
+  }
+}

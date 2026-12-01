@@ -1,1 +1,26 @@
-{"dependencies":{"astro":"^7.4.13"},"devDependencies":{"@axe-core/playwright":"^4.10.0","@playwright/test":"^1.49.0"},"name":"mega-urutora-giga-fansite","private":true,"scripts":{"build":"astro build","check:jsonld":"node tools/check-jsonld.mjs","check:links":"node tools/check-links.mjs","dev":"astro dev","preview":"astro preview","test":"playwright test"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  },
+  "name": "mega-urutora-giga-fansite",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "check:jsonld": "node tools/check-jsonld.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "check:data": "node tools/validate-data.mjs",
+    "prebuild": "node tools/validate-data.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=24"
+  }
+}
