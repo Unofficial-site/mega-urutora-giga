@@ -786,8 +786,6 @@
       --il-fg:#46319B; color:var(--ink);
       background-image:radial-gradient(90% 60% at 80% -10%, rgba(255,224,168,.45), transparent 60%);
     }
-    .il-col.lime{ color:rgba(101,163,13,.55); }
-    .il-col.dim{ color:rgba(64,32,160,.32); }
     .il-progress{ background:rgba(64,32,160,.16); }
     .il-marquee{ border-top-color:var(--line); }
     .il-marquee-track b{ color:var(--pop); }
@@ -1431,14 +1429,6 @@
 <div class="interlude il-stream" data-il aria-hidden="true">
 <span class="il-tag">DATA STREAM</span>
 <span class="il-no">01</span>
-<div class="il-cols">
-<span class="il-col" style="left:5%; --spd:-16vh;">A3 F9 07 C2 4D 45 47 41 00 FF 2B D9 71 08 E5 5A C3 90 1F 6B A3 F9 07 C2 4D 45</span>
-<span class="il-col lime" style="left:20%; --spd:11vh;">MEGA URUTORA GIGA · 222 · 321.inc · MEGA URUTORA GIGA · 222 · 321.inc ·</span>
-<span class="il-col dim" style="left:37%; --spd:-22vh;">01001101 01000101 01000111 01000001 00110010 00110010 00110010 01001101 01000101</span>
-<span class="il-col" style="left:56%; --spd:9vh;">7E 1B C4 09 D2 55 AA 3C 98 60 F1 2D B7 04 89 E6 13 5F CA 77 20 9D 41 B8 6E 03</span>
-<span class="il-col lime" style="left:73%; --spd:-13vh;">#メガちゃん保護者会 #メガ図工時間 #メガちゃんきいて #メガちゃん保護者会 #メガ図工時間</span>
-<span class="il-col dim" style="left:89%; --spd:15vh;">CAT PUNCH · うるとらねこぱんち · CAT PUNCH · うるとらねこぱんち · CAT PUNCH ·</span>
-</div>
 <div class="il-ghost">STREAM</div>
 <div class="il-scanband"></div>
 <div class="il-scan"></div>
@@ -1954,14 +1944,6 @@ X POST
 
   
   .il-stream{ --il-fg:#CFC2F5; background:var(--night); color:#F6F3FF; }
-  .il-col{
-    position:absolute; top:-8%; z-index:1; white-space:nowrap; pointer-events:none;
-    writing-mode:vertical-rl; font-family:"DotGothic16",monospace; font-size:12px; letter-spacing:.4em;
-    color:rgba(168,124,232,.55); transform:translateY(calc((var(--p) - .5) * var(--spd)));
-  }
-  .il-col.lime{ color:rgba(176,240,64,.5); }
-  .il-col.dim{ color:rgba(246,243,255,.28); }
-  @media (max-width:640px){ .il-cols .il-col:nth-child(3), .il-cols .il-col:nth-child(5){ display:none; } }
   .il-ghost{
     position:absolute; top:30%; left:0; z-index:1; white-space:nowrap; pointer-events:none;
     font-family:"DotGothic16",sans-serif; font-weight:800; font-size:clamp(96px,21vw,280px); line-height:1;
