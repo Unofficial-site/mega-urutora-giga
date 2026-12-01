@@ -1,4 +1,33 @@
 User-agent: *
 Allow: /
 
+# AI training crawlers: disallowed, in line with the rights holders'
+# guideline position (no AI training use). Search indexing stays allowed.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://unofficial-site.github.io/mega-urutora-giga/sitemap.xml
