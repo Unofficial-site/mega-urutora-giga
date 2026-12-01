@@ -1,0 +1,53 @@
+name: Uptime check
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the public URL
+        id: fetch
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://unofficial-site.github.io/mega-urutora-giga/)
+          echo "HTTP status: $code"
+          echo "status=$code" >> "$GITHUB_OUTPUT"
+          test "$code" = "200"
+
+      - name: Open an issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'uptime',
+            });
+            if (open.length > 0) {
+              console.log('An uptime issue is already open; skipping.');
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⚠️ 死活監視：公開URLに異常を検知',
+              labels: ['uptime'],
+              body: [
+                '定期死活監視（uptime ワークフロー）が公開URLの異常を検知しました。',
+                '',
+                '- 対象: https://unofficial-site.github.io/mega-urutora-giga/',
+                `- 検知時刻: ${new Date().toISOString()}`,
+                `- HTTP ステータス: ${{ steps.fetch.outputs.status || '取得失敗' }}`,
+                '',
+                '対応手順は RUNBOOK.md を参照してください。復旧を確認したらこの Issue を閉じてください。',
+              ].join('\n'),
+            });

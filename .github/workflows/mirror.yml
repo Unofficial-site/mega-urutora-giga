@@ -1,0 +1,31 @@
+name: Mirror to Codeberg
+
+# Manual-only template. To enable:
+#   1. Create the destination repository on Codeberg.
+#   2. Register an access token as the repository secret CODEBERG_TOKEN.
+#   3. Replace the placeholder owner/repo in the remote URL below.
+# Without the secret the job finishes successfully without pushing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push mirror
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+        run: |
+          if [ -z "$CODEBERG_TOKEN" ]; then
+            echo "CODEBERG_TOKEN is not set; skipping mirror."
+            exit 0
+          fi
+          git remote add codeberg "https://oauth2:${CODEBERG_TOKEN}@codeberg.org/OWNER/REPO.git"
+          git push codeberg --all
+          git push codeberg --tags
