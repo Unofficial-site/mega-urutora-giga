@@ -45,14 +45,65 @@
 
 ## 開発
 
+前提: Node.js 24（`.nvmrc` / `package.json` の engines で固定）。
+
 ```bash
+git clone <このリポジトリ>
+cd mega-urutora-giga
 npm ci
 npm run dev        # 開発サーバー
-npm run build      # dist/ へ静的出力
+npm run build      # dist/ へ静的出力（前段で check:data が走る）
+npm run check:data # データスキーマ検証
 npm run check:jsonld
 npm run check:links
-npm test           # Playwright（要: npx playwright install chromium）
+npx playwright install chromium webkit   # 初回のみ
+npm test           # Playwright（全プロジェクト）
 ```
+
+## 正本（Source of Truth）
+
+- **正本は本リポジトリの Astro ソース** です。公開サイトはこのソースからのビルド結果です。
+- PC バックアップと `legacy-live-files/` は **復旧専用** で、正本ではありません。
+- 見本スペースはデザイン検討用であり、本番の内容とはずれ得ます（本番が先行します）。
+- 旧構成のファイル（リポジトリ直下の移行前 index.html 等）は本番ソースではありません。アーカイブ判断は、Astro 運用が安定し復旧手順が旧ファイルに依存しなくなった時点で行います。
+
+## 役割分担
+
+| 領域 | 最終判断者 | 備考 |
+|---|---|---|
+| コード / 技術 | 運営者（Koqi） | レビュー・リリース判断も運営者 |
+| コンテンツ（年表・文面） | 運営者（Koqi） | 事実は公式の出典で確認する |
+| 権利・連絡 | 運営者（Koqi） | 権利関係の先方は本人・マネージャー。判断が必要な事項は先方へエスカレーション |
+| 障害対応 | 運営者（Koqi） | 手順は RUNBOOK |
+| 基盤 | 外部サービス | GitHub（Pages/Actions）、Google（GA/GSC/フォーム/YouTube API） |
+
+問い合わせ対応の方針（一次対応の目安・トリアージ）は RUNBOOK 第14章、権利関係の窓口は GUIDELINE「権利者の方へ」と本表で一貫させています。
+
+## プロジェクトマップ
+
+| パス | 役割 |
+|---|---|
+| `src/pages/` | ページ組み立てと `/data.js` エンドポイント |
+| `src/layouts/` | 共通クローム（head / CSP / JSON-LD / ローダー） |
+| `src/components/` | セクション単位のコンポーネント |
+| `src/data/` | 年表・カテゴリのデータと型定義（`types.ts`） |
+| `src/i18n/ja.json` | UI クローム文言（定型文言の分離先） |
+| `src/scripts/modules/` | 機能別モジュール（番号順に初期化） |
+| `src/styles/global.css` | 全体スタイルとデザイントークン |
+| `public/` | 画像・sitemap・robots 等の静的ファイル |
+| `tools/` | 検証スクリプト（data / JSON-LD / links） |
+| `tests/` | Playwright（smoke / interactions / state / degraded / visual） |
+| `docs/adr/` | 意思決定記録、`docs/tone-and-manner.md` | 表記ルール |
+| `.github/workflows/` | deploy / ci / preview / uptime / mirror |
+
+## つまずきやすいポイント
+
+- **CSP ハッシュ**: インラインスクリプトを1文字でも変えたら、BaseLayout の CSP に登録した SHA-256 を再計算する（CONTRIBUTING 参照）。忘れると本番が真っ白になる。
+- **ワークフローは通常のコネクタ経由プッシュでは送れない**（.github/workflows は権限の都合で 403）。Web UI からのアップロードで差し替える。
+- **画像は `public/` 配置**。リポジトリ直下に置いても公開されない。
+- **altPath**: 画像パスはルート相対の素のファイル名で書く。旧構成との互換のため、読み込み失敗時に assets/ ⇔ ルートを付け替えるフォールバック処理が BaseLayout に入っている。消さないこと。
+- **データ検証**: 年表を編集したら `npm run check:data`。label は date と対応させる（範囲表記は終了日で終わる形）。
+- **同意バナー**: 計測は同意がある場合のみ（ANALYTICS.md）。プレビューで同意操作をすると、その端末では本番相当の計測が走る点に注意。
 
 ## デプロイと運用
 

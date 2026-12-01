@@ -2,3 +2,9 @@ node_modules/
 dist/
 .astro/
 test-results/
+playwright-report/
+tests/**/*-snapshots/*-win32.png
+*.log
+.DS_Store
+mega-site-backup-*/
+*.zip
