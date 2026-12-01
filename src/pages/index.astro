@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import MenuOverlay from '../components/MenuOverlay.astro';
+import Hero from '../components/Hero.astro';
+import News from '../components/News.astro';
+import About from '../components/About.astro';
+import History from '../components/History.astro';
+import Video from '../components/Video.astro';
+import Picks from '../components/Picks.astro';
+import Links from '../components/Links.astro';
+import Faq from '../components/Faq.astro';
+import Guideline from '../components/Guideline.astro';
+import Footer from '../components/Footer.astro';
+import HistoryArchive from '../components/HistoryArchive.astro';
+import GuideArchive from '../components/GuideArchive.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+---
+<BaseLayout>
+<Header />
+<MenuOverlay />
+<main id="main" tabindex="-1">
+<Hero />
+<News />
+<About />
+<History />
+<div class="band">
+<Video />
+<Picks />
+</div>
+<Links />
+<Faq />
+<Guideline />
+</main>
+<Footer />
+<HistoryArchive />
+<GuideArchive />
+<CookieBanner />
+</BaseLayout>

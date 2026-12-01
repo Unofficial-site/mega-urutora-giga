@@ -1,0 +1,26 @@
+<div class="history-archive" id="historyArchive" role="dialog" aria-modal="true" aria-label="HISTORY 全件アーカイブ" aria-hidden="true">
+<div class="ha-bar">
+<span class="ha-bar-title">HISTORY<span class="ha-bar-sub">FULL ARCHIVE</span><span class="ha-count" id="haCount"></span></span>
+<button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>戻る</button>
+</div>
+<div class="ha-body">
+<div class="section-head">
+<h2><span class="en-big">ARCHIVE</span><span class="jp-sub">HISTORY 全件アーカイブ</span></h2>
+<span class="head-rule" aria-hidden="true"></span>
+</div>
+<div class="ha-filter" role="group" aria-label="HISTORYカテゴリフィルター">
+<span class="ha-filter-label">FILTER</span>
+<button type="button" class="ha-filter-btn active" data-ha-filter="all" aria-pressed="true">すべて<span class="ha-f-count" data-ha-count="all"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="rank" aria-pressed="false">ランク<span class="ha-f-count" data-ha-count="rank"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="collab" aria-pressed="false">コラボ・グッズ<span class="ha-f-count" data-ha-count="collab"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="event" aria-pressed="false">イベント<span class="ha-f-count" data-ha-count="event"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="unit" aria-pressed="false">ユニット<span class="ha-f-count" data-ha-count="unit"></span></button>
+<button type="button" class="ha-filter-btn" data-ha-filter="other" aria-pressed="false">その他<span class="ha-f-count" data-ha-count="other"></span></button>
+</div>
+<p class="ha-filter-status" id="haFilterStatus" aria-live="polite"></p>
+<div class="timeline ha-timeline" id="archiveTimeline"></div>
+<div class="ha-foot">
+<button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>メインに戻る</button>
+</div>
+</div>
+</div>

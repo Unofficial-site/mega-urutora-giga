@@ -2,15 +2,28 @@
 
 メガ・ウルトラギガ非公式ファンサイト（https://unofficial-site.github.io/mega-urutora-giga/）の開発者向け技術仕様です。閲覧者向けの運営方針（権利処理・表記ルール・責任の所在・プライバシー）は、サイト内の GUIDELINE「サイトの運営方針を詳しく見る」に記載しています。
 
-最終更新：2026年12月1日
+最終更新：2026年12月1日（Astro 構成への移行に伴い全面改訂）
+
+## 0. 技術構成（ARCHITECTURE）
+
+- 静的サイトジェネレータ **Astro** で構築し、`npm run build` で `dist/` へ静的出力する。出力合計は未圧縮 6MB 以内を維持する（移行時点の実測：約 3.71MB）。
+- デプロイは GitHub Actions（`.github/workflows/deploy.yml`）→ GitHub Pages（`actions/deploy-pages` 方式）。
+- 構成要素：
+  - `src/layouts/BaseLayout.astro` — head（メタ情報、CSP、構造化データ、アクセス解析）、ローダー等の共通クローム、末尾スクリプト。
+  - `src/components/` — セクション単位のコンポーネント（Hero / News / About / History / Video / Picks / Links / Faq / Guideline / Footer / 各アーカイブ / 同意バナー）。
+  - `src/data/history.json` / `categories.json` — 年表データ。ビルド時に `/data.js`（`window.HISTORY_ITEMS` / `window.CATEGORIES`）として配信し、クライアント側モジュールの契約を従来と同一に保つ。
+  - `src/scripts/modules/` — 機能別モジュール（旧 `app.js` の IIFE を単位として分割）。`src/scripts/main.js` が従来と同じ順序で読み込む。
+  - `src/styles/global.css` — 全体スタイル（従来の style.css を継承）。
+  - `public/` — sitemap.xml、robots.txt、`.well-known/security.txt`、`.nojekyll`、画像ファイル。
+- 画像ファイル（`S25.webp` など）は `public/` に配置する。配置場所の違いによる読み込み失敗に備え、代替パスへ自動で切り替えるフォールバック処理（altPath）を入れている。
 
 ## 1. セキュリティ（SECURITY）
 
 ### Content Security Policy（CSP）
 
 - CSP を設定し、読み込み可能なスクリプト・スタイル・画像・接続先を種類ごとに最小限の許可リストで制限している。
-- `script-src` に `'unsafe-inline'` は使用していない。スクリプトは外部ファイル（`app.js` / `data.js`）化し、配信元を限定している。
-- ページ内に残る最小限のインラインスクリプト（画像パスのフォールバック処理、アクセス解析の初期設定、ローダーの監視処理、および構造化データ JSON-LD）については、内容の SHA-256 ハッシュを許可リストに登録する方式を採っている。許可されていないスクリプトは実行されない。
+- `script-src` に `'unsafe-inline'` は使用していない。スクリプトは外部ファイル化し、配信元を限定している。
+- ページ内に残る最小限のインラインスクリプト（画像パスのフォールバック処理、同意ブートストラップ、アクセス解析の初期設定、ローダーの監視処理、および構造化データ JSON-LD）については、内容の SHA-256 ハッシュを許可リストに登録する方式を採っている。**インラインスクリプトを変更した場合は、ビルド成果物からハッシュを再計算し、CSP に反映すること**（CONTRIBUTING.md 参照）。
 - インラインのイベントハンドラ属性（`onclick` 等）は全面禁止とし、すべての処理を `addEventListener` で登録している（`script-src-attr 'none'`）。
 - `style-src` の `'unsafe-inline'` は、サイト内の style 属性による指定と、X の埋め込みが動的に挿入するスタイルを許容するために残している。
 - `form-action 'none'`：当サイト自体に送信フォームは設置していない。お問い合わせは外部の Google フォームへのリンクである。
@@ -25,9 +38,11 @@
 
 - アニメーションライブラリ（GSAP）は CDN（jsDelivr）から読み込む際に SRI（Subresource Integrity、SHA-384）のハッシュ照合を行い、改ざんされたファイルが実行されないようにしている。
 
-### アクセス解析
+### アクセス解析と同意管理
 
 - Google アナリティクス（GA4、測定ID：G-DGVKXZB7SV）および Google Search Console を利用している。利用の明示とオプトアウト手段の案内は、サイト内のプライバシー記載に含めている。
+- **Consent Mode v2** を導入している。初期状態（default）は analytics_storage 等をすべて `denied` とし、ページ下部の同意バナーで訪問者が「同意する」を選んだ場合のみ `granted` に更新する。選択はブラウザの localStorage（キー：`ga-consent`）に保存され、再訪時はバナーを表示せず保存済みの選択を適用する。
+- GA4 のデータ保持期間は14か月に設定している（サイト内のプライバシー記載にも明記）。
 
 ### 画像の取り扱い
 
@@ -43,6 +58,7 @@
 - 本文テキストと背景のコントラストは、ライトテーマ・ダークテーマの双方で判読性を確保できる配色を基準に選定している。テーマは端末の設定（`prefers-color-scheme`）に自動で追随する。
 - 端末の「視差効果を減らす」設定（`prefers-reduced-motion`）を尊重し、設定が有効な場合はスクロール演出やアニメーションを抑制する。
 - 画像には内容を示す alt テキストを、アイコンのみのボタンには aria-label を付与している。年表フィルターの結果件数は aria-live で通知し、タグのコピー完了はステータス領域で知らせる。
+- CI では axe-core（@axe-core/playwright）による自動チェックを行い、critical な違反が0件であることを確認している（既知の serious 1件：フッターナビの aria-label と可視テキストの不一致 `label-content-name-mismatch` は現行踏襲として記録）。
 
 ## 3. 外部ウィジェットと表示の安定性（EMBEDS & STABILITY）
 
@@ -51,26 +67,15 @@
 - おすすめ動画は、サムネイルを先に表示するファサード方式で、クリック時に初めてプレーヤーを読み込む。YouTube Data API v3 の取得に失敗した場合は、あらかじめ用意した静的なカード表示にフォールバックする。
 - レイアウトシフト（CLS）を抑えるため、動画枠はアスペクト比で、X の埋め込み枠は最小の高さで表示領域を先に確保している。画像には幅と高さの属性を指定し、読み込みの前後でレイアウトがずれないようにしている。
 
-## 4. 技術構成と保守（TECHNICAL NOTES）
+## 4. 検証・運用（VERIFICATION & OPERATIONS）
 
-本サイトは GitHub Pages 上の静的サイトで、次のファイルで構成している。
+- CI（`.github/workflows/ci.yml`）：ビルド、JSON-LD 検証（`tools/check-jsonld.mjs`）、リンクチェック（`tools/check-links.mjs`）、Playwright スモークテスト + axe-core チェック（`tests/smoke.spec.js`）を PR ごとに実行する。
+- 死活監視（`.github/workflows/uptime.yml`）：6時間ごとに公開 URL を確認し、異常時は Issue を自動作成する（重複作成は抑制）。
+- バックアップ：ソースは GitHub リポジトリが正。`.github/workflows/mirror.yml`（手動実行・シークレット未設定時はスキップ）に Codeberg へのミラー雛形を用意している。
+- 障害対応手順は RUNBOOK.md、更新フローは CONTRIBUTING.md、権利許可の記録様式は PERMISSION_MEMO.md を参照。
+- 運用フロー上の前提：デザインの検討にはプレビュー用のスペース（見本）を使い、公開する本番はこのリポジトリのファイル一式である。
 
-| ファイル | 役割 |
-|---|---|
-| `index.html` | ページ本体。タイトル、説明文、OGP、構造化データ（JSON-LD）、本文テキストなど、検索エンジンが読む要素はすべてこのファイルに静的に記述している。 |
-| `style.css` | デザイン全体のスタイルシート。 |
-| `app.js` | 画面の動作を担うスクリプト（ローダー、メニュー、衣装切替、埋め込みの制御など）。機能ごとにモジュール化し、1つの機能の失敗が全体に波及しないようエラー隔離をしている。 |
-| `data.js` | 年表（HISTORY）の項目データとカテゴリ定義。年表の追加・修正はこのファイルで行う。 |
-| `sitemap.xml` / `robots.txt` | 検索エンジン向けの案内ファイル。 |
-| 画像ファイル（`S25.webp` など） | リポジトリ直下に配置している。配置場所の違いによる読み込み失敗に備え、代替パスへ自動で切り替えるフォールバック処理（altPath）を入れている。 |
-
-### 運用フロー
-
-- デザインの検討にはプレビュー用のスペース（見本）を使い、公開する本番はこの GitHub 側のファイル一式である。スペースと本番は設計上ずれ得る（本番が先行する）。
-- 更新時は、スクリプトの構文チェック、構造化データのパースと必須項目の確認、参照ファイル・リンクの解決確認、ローカル環境での主要機能の動作確認を行ってから公開する。
-- CSP のハッシュは、インラインスクリプトを変更するたびに再計算して meta の CSP に反映する必要がある（手順を怠ると該当スクリプトがブロックされる）。
-
-### 外部依存
+## 5. 外部依存（DEPENDENCIES）
 
 - 本サイトの表示は、GitHub Pages、Google Fonts、YouTube、X など外部サービスの可用性にも依存する。各サービスの仕様変更や障害により、一部の表示が変わる場合がある。
-- YouTube Data API v3 の API キーはサイト参照元と YouTube Data API v3 のみに制限したうえでクライアント側に埋め込んでいる（制限により他サイトからの利用は 403 になることを確認済み）。
+- YouTube Data API v3 の API キーはサイト参照元と YouTube Data API v3 のみに制限したうえでクライアント側に埋め込んでいる（制限により他サイトからの利用は 403 になることを確認済み）。この方式は運営者の決定により維持する。
