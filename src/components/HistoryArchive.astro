@@ -1,7 +1,10 @@
+---
+import ja from '../i18n/ja.json';
+---
 <div class="history-archive" id="historyArchive" role="dialog" aria-modal="true" aria-label="HISTORY 全件アーカイブ" aria-hidden="true">
 <div class="ha-bar">
 <span class="ha-bar-title">HISTORY<span class="ha-bar-sub">FULL ARCHIVE</span><span class="ha-count" id="haCount"></span></span>
-<button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>戻る</button>
+<button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>{ja.common.back}</button>
 </div>
 <div class="ha-body">
 <div class="section-head">
@@ -20,7 +23,7 @@
 <p class="ha-filter-status" id="haFilterStatus" aria-live="polite"></p>
 <div class="timeline ha-timeline" id="archiveTimeline"></div>
 <div class="ha-foot">
-<button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>メインに戻る</button>
+<button class="ha-back-btn" type="button" data-ha-back><span aria-hidden="true">←</span>{ja.common.backToMain}</button>
 </div>
 </div>
 </div>

@@ -1,7 +1,10 @@
-<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie の利用について" hidden>
-<p>当サイトでは、サイトの利用状況を把握するため Google アナリティクス（Cookie）を使用しています。詳細は<a href="#guideline">ガイドライン（プライバシー）</a>をご覧ください。</p>
+---
+import ja from '../i18n/ja.json';
+---
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label={ja.cookie.ariaLabel} hidden>
+<p>{ja.cookie.textBefore}<a href="#guideline">{ja.cookie.linkText}</a>{ja.cookie.textAfter}</p>
 <div class="cb-actions">
-<button type="button" class="cb-btn" id="cbDeny">同意しない</button>
-<button type="button" class="cb-btn primary" id="cbAccept">同意する</button>
+<button type="button" class="cb-btn" id="cbDeny">{ja.cookie.deny}</button>
+<button type="button" class="cb-btn primary" id="cbAccept">{ja.cookie.accept}</button>
 </div>
 </div>
