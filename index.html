@@ -11,8 +11,13 @@
      script/style stay allowed because the page's own code is largely
      inline; the origin allowlist is the defence in depth. The data:
      allowance in img-src/font-src covers the inline SVG grain and
-     icon fonts only — no other scheme is permitted anywhere. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://cdn.jsdelivr.net https://platform.x.com https://platform.twitter.com https://syndication.twitter.com https://cdn.syndication.twimg.com https://abs.twimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://platform.twitter.com https://abs.twimg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://i.ytimg.com https://pbs.twimg.com https://abs.twimg.com https://syndication.twitter.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com https://syndication.twitter.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube.com https://youtube.com https://platform.twitter.com https://syndication.twitter.com https://platform.x.com; media-src 'self' https://video.twimg.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+     icon fonts only — no other scheme is permitted anywhere.
+     Inline event-handler attributes are refused outright
+     (script-src-attr 'none'; the page uses none, all handlers are
+     addEventListener), and workers / manifests are pinned to
+     same-origin. The versioned GSAP build additionally carries a
+     Subresource Integrity hash. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://cdn.jsdelivr.net https://platform.x.com https://platform.twitter.com https://syndication.twitter.com https://cdn.syndication.twimg.com https://abs.twimg.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://platform.twitter.com https://abs.twimg.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://i.ytimg.com https://pbs.twimg.com https://abs.twimg.com https://syndication.twitter.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com https://syndication.twitter.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube.com https://youtube.com https://platform.twitter.com https://syndication.twitter.com https://platform.x.com; media-src 'self' https://video.twimg.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
@@ -20,17 +25,17 @@
 <meta name="author" content="Koqi" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF8FF" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#150B33" />
-<title>メガ・ウルトラギガ | 非公式ファンサイト</title>
-<meta name="description" content="321.inc所属の配信者メガ・ウルトラギガの非公式ファンサイト。最新のNEWS配信情報や、IRIAM・YouTubeでの活動リンク、プロフィール、なろう小説「科学者だって魔法を使いたい！」まで網羅してご紹介しています。" />
+<title>メガ・ウルトラギガ（VTuber）| 非公式ファンサイト — 321.inc所属の猫系ストリーマー</title>
+<meta name="description" content="321.inc所属のVTuber・猫系ストリーマー、メガ・ウルトラギガ（メガウルトラギガ）の非公式ファンサイト。NEWSや配信情報、IRIAM・YouTubeの活動リンク、プロフィール、年表、おすすめ動画、なろう小説「科学者だって魔法を使いたい！」までまとめてご紹介しています。" />
 <meta name="google-site-verification" content="7MxA5Exx1B6mz935gEzxfy4RJB5nAqWCUmW6hw_3FiU" />
 <link rel="canonical" href="https://unofficial-site.github.io/mega-urutora-giga/" />
 <link rel="alternate" hreflang="ja" href="https://unofficial-site.github.io/mega-urutora-giga/" />
 <link rel="alternate" hreflang="x-default" href="https://unofficial-site.github.io/mega-urutora-giga/" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="非公式ファンサイト" />
-<meta property="og:title" content="メガ・ウルトラギガ | 非公式ファンサイト" />
-<meta property="og:description" content="321.inc所属「メガ・ウルトラギガ」の配信情報、NEWS、活動リンクや最新情報をまとめたファン運営サイト。" />
+<meta property="og:site_name" content="メガ・ウルトラギガ 非公式ファンサイト" />
+<meta property="og:title" content="メガ・ウルトラギガ（VTuber）| 非公式ファンサイト — 321.inc所属の猫系ストリーマー" />
+<meta property="og:description" content="321.inc所属のVTuber、メガ・ウルトラギガの非公式ファンサイト。配信情報やNEWS、プロフィール、年表、活動リンクなどの最新情報をファンがまとめてお届けします。" />
 <meta property="og:url" content="https://unofficial-site.github.io/mega-urutora-giga/" />
 <meta property="og:image" content="https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg" />
 <meta property="og:image:secure_url" content="https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg" />
@@ -39,8 +44,8 @@
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:alt" content="メガ・ウルトラギガ 非公式ファンサイト" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="メガ・ウルトラギガ | 非公式ファンサイト" />
-<meta name="twitter:description" content="321.inc所属「メガ・ウルトラギガ」の配信情報、NEWS、活動リンクや最新情報をまとめたファン運営サイト。" />
+<meta name="twitter:title" content="メガ・ウルトラギガ（VTuber）| 非公式ファンサイト — 321.inc所属の猫系ストリーマー" />
+<meta name="twitter:description" content="321.inc所属のVTuber、メガ・ウルトラギガの非公式ファンサイト。配信情報やNEWS、プロフィール、年表、活動リンクなどの最新情報をファンがまとめてお届けします。" />
 <meta name="twitter:image" content="https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg" />
 <meta name="twitter:image:alt" content="メガ・ウルトラギガ 非公式ファンサイト" />
 <meta name="twitter:creator" content="@Koqi_otaku" />
@@ -95,6 +100,7 @@
       "name": "メガ・ウルトラギガ 非公式ファンサイト",
       "alternateName": ["メガ・ウルトラギガ ファンサイト", "メガちゃんのファンサイト"],
       "url": "https://unofficial-site.github.io/mega-urutora-giga/",
+      "description": "321.inc所属のVTuber、メガ・ウルトラギガの非公式ファンサイト。配信情報やNEWS、プロフィール、年表、活動リンクなどの最新情報をファンがまとめてお届けします。",
       "inLanguage": "ja",
       "publisher": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#author" },
       "about": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#person" }
@@ -103,8 +109,8 @@
       "@type": "WebPage",
       "@id": "https://unofficial-site.github.io/mega-urutora-giga/#webpage",
       "url": "https://unofficial-site.github.io/mega-urutora-giga/",
-      "name": "メガ・ウルトラギガ | 非公式ファンサイト",
-      "description": "321.inc所属の配信者メガ・ウルトラギガの非公式ファンサイト。最新のNEWS配信情報や、IRIAM・YouTubeでの活動リンク、プロフィール、なろう小説「科学者だって魔法を使いたい！」まで網羅してご紹介しています。",
+      "name": "メガ・ウルトラギガ（VTuber）| 非公式ファンサイト — 321.inc所属の猫系ストリーマー",
+      "description": "321.inc所属のVTuber・猫系ストリーマー、メガ・ウルトラギガ（メガウルトラギガ）の非公式ファンサイト。NEWSや配信情報、IRIAM・YouTubeの活動リンク、プロフィール、年表、おすすめ動画、なろう小説「科学者だって魔法を使いたい！」までまとめてご紹介しています。",
       "inLanguage": "ja",
       "isPartOf": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#website" },
       "about": { "@id": "https://unofficial-site.github.io/mega-urutora-giga/#person" },
@@ -121,16 +127,17 @@
       "@type": "Person",
       "@id": "https://unofficial-site.github.io/mega-urutora-giga/#person",
       "name": "メガ・ウルトラギガ",
-      "alternateName": ["メガちゃん"],
-      "description": "321.inc所属の猫系ストリーマー。IRIAMとYouTubeを中心に配信活動を行っている。",
+      "alternateName": ["メガちゃん", "メガウルトラギガ", "MEGA ULTRA GIGA", "MEGA URUTORA GIGA"],
+      "description": "321.inc所属のVTuber・猫系ストリーマー。一人称は「メガちゃん」で、語尾が「ニャン」。IRIAMとYouTubeを中心に配信活動を行っている。目標はLive 3D化とS帯、夢は「大金持ちになること」。",
       "image": "https://unofficial-site.github.io/mega-urutora-giga/ogp.jpg",
-      "jobTitle": "ストリーマー",
+      "jobTitle": "VTuber・ストリーマー",
       "affiliation": { "@type": "Organization", "name": "321.inc" },
       "sameAs": [
         "https://x.com/mega_urtr",
         "https://youtube.com/channel/UC4F7X1pAmS4yFlzOYG5G-zA",
         "https://web.iriam.app/s/user/nYLgaO6rNQ?uuid=8b06e517",
-        "https://marshmallow-qa.com/5freahjnhczgfdw"
+        "https://marshmallow-qa.com/5freahjnhczgfdw",
+        "https://ncode.syosetu.com/n4943kq/"
       ]
     },
     {
@@ -148,6 +155,48 @@
           "position": 1,
           "name": "ホーム",
           "item": "https://unofficial-site.github.io/mega-urutora-giga/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NEWS（お知らせ）",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "プロフィール",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#about"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "年表（HISTORY）",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#history"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "おすすめ動画",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#picks"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "リンク集",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#links"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "よくある質問（FAQ）",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#faq"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "ガイドライン",
+          "item": "https://unofficial-site.github.io/mega-urutora-giga/#guideline"
         }
       ]
     }
@@ -167,7 +216,7 @@
       "name": "メガ・ウルトラギガってどんな配信者？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "321.inc所属の猫系ストリーマーです。一人称は「メガちゃん」で、語尾が「ニャン」。とにかく元気いっぱい。目標はLive 3D化とS帯、夢は「大金持ちになること」です。"
+        "text": "321.inc所属の猫系ストリーマー。一人称は「メガちゃん」で、語尾が「ニャン」。とにかく元気いっぱいで目標はLive 3D化とS帯、夢は「大金持ちになること」らしい。"
       }
     },
     {
@@ -208,6 +257,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://i.ytimg.com" />
+<link rel="preconnect" href="https://www.youtube.com" />
+<link rel="dns-prefetch" href="https://platform.x.com" />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   :root{
@@ -352,61 +403,6 @@
     transition:opacity .45s ease, transform .45s ease, visibility 0s;
   }
   
-  body.il-active:not(.menu-open) .site-header{
-    pointer-events:none; visibility:hidden;
-    transition:visibility 0s linear .45s;
-    animation:hdrGlitchOut .45s steps(1, jump-end) both;
-  }
-  
-  body:not(.il-active) .site-header{
-    animation:hdrGlitchIn .45s steps(1, jump-end) both;
-  }
-  
-  .site-header::after{
-    content:""; position:absolute; inset:0; z-index:6; pointer-events:none; opacity:0;
-    background:
-      linear-gradient(180deg, transparent 30%, rgba(176,240,64,.35) 47%, rgba(176,30,208,.35) 53%, transparent 70%),
-      repeating-linear-gradient(0deg, rgba(20,16,31,.28) 0 1px, transparent 1px 3px);
-    background-size:100% 260%, 100% 100%;
-    background-position:50% -80%, 0 0;
-  }
-  body.il-active:not(.menu-open) .site-header::after{ animation:hdrScan .45s linear both; }
-  body:not(.il-active) .site-header::after{ animation:hdrScan .45s linear both reverse; }
-  @keyframes hdrGlitchOut{
-    0%{ opacity:1; transform:translate(0,0); clip-path:inset(0 0 0 0); filter:none; }
-    12%{ opacity:1; transform:translate(-7px,1px); clip-path:inset(0 0 0 0); filter:drop-shadow(4px 0 0 rgba(176,30,208,.85)) drop-shadow(-4px 0 0 rgba(155,225,93,.8)); }
-    24%{ opacity:.95; transform:translate(5px,0) skewX(-5deg); clip-path:inset(16% 0 46% 0); filter:hue-rotate(45deg) saturate(2.2); }
-    36%{ opacity:.9; transform:translate(-5px,-2px); clip-path:inset(54% 0 10% 0); filter:drop-shadow(-5px 0 0 rgba(176,30,208,.8)) drop-shadow(5px 0 0 rgba(176,240,64,.75)); }
-    48%{ opacity:.8; transform:translate(8px,1px); clip-path:inset(4% 0 80% 0); filter:hue-rotate(-50deg) saturate(2.4) contrast(1.15); }
-    60%{ opacity:.62; transform:translate(-9px,0); clip-path:inset(64% 0 4% 0); filter:drop-shadow(3px 0 0 rgba(108,43,217,.9)) drop-shadow(-3px 0 0 rgba(155,225,93,.85)); }
-    72%{ opacity:.45; transform:translate(4px,-3px); clip-path:inset(30% 0 40% 0); filter:saturate(2) brightness(1.25); }
-    84%{ opacity:.25; transform:translate(-4px,0); clip-path:inset(78% 0 6% 0); filter:drop-shadow(-4px 0 0 rgba(176,30,208,.7)) drop-shadow(4px 0 0 rgba(176,240,64,.7)); }
-    100%{ opacity:0; transform:translate(0,-8px); clip-path:inset(0 0 100% 0); filter:saturate(1.6); }
-  }
-  @keyframes hdrGlitchIn{
-    0%{ opacity:0; transform:translate(6px,-4px); clip-path:inset(38% 0 38% 0); filter:hue-rotate(60deg) saturate(2.4) drop-shadow(-5px 0 0 rgba(176,30,208,.85)) drop-shadow(5px 0 0 rgba(155,225,93,.8)); }
-    16%{ opacity:.45; transform:translate(-8px,1px); clip-path:inset(68% 0 6% 0); filter:drop-shadow(4px 0 0 rgba(176,30,208,.8)) drop-shadow(-4px 0 0 rgba(176,240,64,.75)); }
-    32%{ opacity:.7; transform:translate(5px,0); clip-path:inset(8% 0 64% 0); filter:hue-rotate(-40deg) saturate(2.1); }
-    48%{ opacity:.88; transform:translate(-3px,0) skewX(4deg); clip-path:inset(0 0 0 0); filter:drop-shadow(-3px 0 0 rgba(108,43,217,.7)) drop-shadow(3px 0 0 rgba(155,225,93,.7)); }
-    64%{ opacity:1; transform:translate(2px,0); clip-path:inset(22% 0 60% 0); filter:saturate(1.6); }
-    80%{ opacity:1; transform:translate(-1px,0); clip-path:inset(0 0 0 0); filter:drop-shadow(2px 0 0 rgba(176,30,208,.5)) drop-shadow(-2px 0 0 rgba(176,240,64,.5)); }
-    100%{ opacity:1; transform:translate(0,0); clip-path:inset(0 0 0 0); filter:none; }
-  }
-  @keyframes hdrScan{
-    0%{ opacity:0; background-position:50% -80%, 0 0; }
-    15%{ opacity:.9; }
-    60%{ opacity:.7; background-position:50% 60%, 0 0; }
-    100%{ opacity:0; background-position:50% 130%, 0 0; }
-  }
-  
-  @media (prefers-reduced-motion: reduce){
-    .site-header, body:not(.il-active) .site-header{ animation:none !important; }
-    .site-header::after{ display:none; }
-    body.il-active:not(.menu-open) .site-header{
-      animation:none !important; opacity:0; transform:translateY(-100%);
-      visibility:hidden; transition:none;
-    }
-  }
   .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; padding:8px 14px; min-height:56px; }
   .brand img{ width:40px; height:40px; object-fit:cover; border:1.5px solid var(--line-strong); display:block; }
   .brand .brand-name{ font-weight:900; font-size:15px; letter-spacing:.06em; line-height:1.25; }
@@ -781,25 +777,7 @@
     
     .copy-toast{ color:var(--ink); box-shadow:6px 6px 0 var(--lav-soft); }
     
-    
-    .il-stream{
-      --il-fg:#46319B; color:var(--ink);
-      background-image:radial-gradient(90% 60% at 80% -10%, rgba(255,224,168,.45), transparent 60%);
-    }
-    .il-progress{ background:rgba(64,32,160,.16); }
-    .il-marquee{ border-top-color:var(--line); }
-    .il-marquee-track b{ color:var(--pop); }
-    .il-eq{
-      --il-fg:#46319B; background:var(--paper-3);
-      background-image:radial-gradient(90% 55% at 15% -10%, rgba(255,255,255,.85), transparent 60%);
-    }
-    .il-eq-topline{ background:rgba(64,32,160,.16); }
-    .il-bars{ border-bottom-color:rgba(64,32,160,.4); }
-    .il-bars i:nth-child(4n+3){ background:var(--deep); }
-    .il-connect{
-      --il-fg:#46319B;
-      background-image:radial-gradient(90% 60% at 85% -10%, rgba(255,224,168,.4), transparent 60%);
-    }
+
   }
 </style>
 </head>
@@ -1301,8 +1279,7 @@
 <!-- WORLD LAYER — the site lives inside one persistent
      cyber-space / channel: a perspective data-grid floor,
      HUD corner brackets, side rails and a channel
-     readout that stays on air even while an interlude owns the
-     screen (and the header glitches out). Pure decoration. -->
+     readout. Pure decoration. -->
 <div class="world" aria-hidden="true">
 <div class="w-gridfloor"><i></i></div>
 <span class="w-corner tl"></span><span class="w-corner tr"></span><span class="w-corner bl"></span><span class="w-corner br"></span>
@@ -1318,7 +1295,7 @@
 <div class="ld-panel goldline" aria-hidden="true"></div>
 <div class="ld-core">
 <div class="ld-logo-frame">
-<img src="assets/rogo2.webp" alt="メガ・ウルトラギガ ロゴ" width="1000" height="333" fetchpriority="high" />
+<img src="assets/rogo2.webp" alt="メガ・ウルトラギガ ロゴ" width="1000" height="333" fetchpriority="high" data-protect />
 <span class="ld-foil" aria-hidden="true"></span>
 <span class="ld-slices" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
@@ -1338,6 +1315,23 @@
 <!-- Copy Toast -->
 <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
+<script>
+
+(function(){
+  "use strict";
+  setTimeout(function(){
+    try {
+      var loader = document.getElementById("loader");
+      if (!loader) return;
+      if (document.body.classList.contains("loaded") || loader.style.display === "none") return;
+      document.body.classList.add("loaded");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      setTimeout(function(){ loader.style.display = "none"; }, 1000);
+    } catch (e) {  }
+  }, 6000);
+})();
+</script>
 <!-- Header -->
 <header class="site-header">
 <a class="brand" href="#top" data-nav>
@@ -1366,7 +1360,7 @@
 <li><a href="#guideline" data-nav><span class="m-num">07</span><span class="m-en">GUIDELINE</span><span class="m-jp">ガイドライン</span></a></li>
 </ul>
 <div class="menu-foot">
-<img class="menu-logo" src="assets/rogo1.webp" alt="メガ・ウルトラギガ ロゴ" width="660" height="251" loading="lazy" decoding="async" />
+<img class="menu-logo" src="assets/rogo1.webp" data-protect alt="メガ・ウルトラギガ ロゴ" width="660" height="251" loading="lazy" decoding="async" />
 <p>MEGA ULTRA GIGA — UNOFFICIAL FAN SITE / SINCE 2025.04.22</p>
 </div>
 </nav>
@@ -1388,7 +1382,7 @@
 <div class="hero-copy">
 <h1 class="hero-logo">
 <span class="visually-hidden">メガ・ウルトラギガ</span>
-<span class="logo-plate"><img src="assets/rogo2.webp" alt="" width="1000" height="333" fetchpriority="high" /></span>
+<span class="logo-plate"><img src="assets/rogo2.webp" alt="" width="1000" height="333" fetchpriority="high" data-protect /></span>
 <span class="logo-en">MEGA <b>ULTRA</b> GIGA</span>
 </h1>
 <p class="hero-lead">&#12304;マックを愛しマックに愛された<span class="hl">週５マック通いの女</span>&#12305;<br />
@@ -1405,7 +1399,7 @@
 <div class="art-ring2" aria-hidden="true"></div>
 <div class="art-glow" aria-hidden="true"></div>
 <span class="af tl" aria-hidden="true"></span><span class="af tr" aria-hidden="true"></span><span class="af bl" aria-hidden="true"></span><span class="af br" aria-hidden="true"></span>
-<img src="assets/S25.webp" alt="メガ・ウルトラギガ 立ち絵（衣装1）" width="1510" height="2777" fetchpriority="high" data-hero-art />
+<img src="assets/S25.webp" alt="メガ・ウルトラギガ 立ち絵（衣装1）" width="1510" height="2777" fetchpriority="high" data-hero-art data-protect />
 <div class="hero-badge" aria-hidden="true">
 <svg viewBox="0 0 120 120">
 <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
@@ -1424,23 +1418,6 @@
 </div>
 </section>
 
-<!-- Interlude 01 · Hero → News -->
-<div class="il-pin">
-<div class="interlude il-stream" data-il aria-hidden="true">
-<span class="il-pawmega pm-stream"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<div class="il-dots"><i style="--d:0; --y:-30px"></i><i style="--d:.06; --y:18px"></i><i style="--d:.12; --y:-46px"></i><i style="--d:.18; --y:8px"></i><i style="--d:.24; --y:-58px"></i><i style="--d:.3; --y:26px"></i><i style="--d:.36; --y:-20px"></i><i style="--d:.42; --y:-64px"></i><i style="--d:.48; --y:14px"></i><i style="--d:.54; --y:-38px"></i><i style="--d:.6; --y:30px"></i><i style="--d:.66; --y:-52px"></i><i style="--d:.72; --y:-12px"></i><i style="--d:.78; --y:-42px"></i></div>
-<span class="il-spark sp-a">★</span>
-<span class="il-spark sp-b">✦</span>
-<div class="il-scanband"></div>
-<div class="il-scan"></div>
-<div class="il-progress"><i></i></div>
-<div class="il-marquee"><div class="il-marquee-track">
-<span>MEGA ULTRA GIGA <b>★</b> メガ・ウルトラギガ <b>★</b> #メガちゃん保護者会 <b>★</b> #メガ図工時間 <b>★</b> #メガちゃんきいて <b>★</b> うるとらねこぱんち <b>★</b> 321.inc <b>★</b> UNOFFICIAL FAN SITE <b>★</b>&nbsp;</span>
-<span>MEGA ULTRA GIGA <b>★</b> メガ・ウルトラギガ <b>★</b> #メガちゃん保護者会 <b>★</b> #メガ図工時間 <b>★</b> #メガちゃんきいて <b>★</b> うるとらねこぱんち <b>★</b> 321.inc <b>★</b> UNOFFICIAL FAN SITE <b>★</b>&nbsp;</span>
-</div></div>
-</div>
-</div>
-
 <!-- News -->
 <section class="section" id="news">
 <div class="section-head" data-reveal data-ghost="01">
@@ -1451,7 +1428,7 @@
 <div class="news-list">
 <article class="news-card" data-reveal>
 <div class="news-img">
-<img src="assets/news.webp" alt="ぶいまちジョーシン コラボグッズ告知画像" width="900" height="506" loading="lazy" decoding="async" />
+<img src="assets/news.webp" alt="ぶいまちジョーシン コラボグッズ告知画像" width="900" height="506" loading="lazy" decoding="async" data-protect />
 </div>
 <div class="news-body">
 <div class="news-meta">
@@ -1465,7 +1442,7 @@
 </article>
 <article class="news-card" data-reveal>
 <div class="news-img">
-<img src="assets/news.webp" alt="ぶいまちジョーシン コラボグッズ告知画像" width="900" height="506" loading="lazy" decoding="async" />
+<img src="assets/news.webp" alt="ぶいまちジョーシン コラボグッズ告知画像" width="900" height="506" loading="lazy" decoding="async" data-protect />
 </div>
 <div class="news-body">
 <div class="news-meta">
@@ -1505,26 +1482,6 @@ X POST
 </div>
 </section>
 
-<!-- Interlude 02 · News → About -->
-<div class="il-pin">
-<div class="interlude il-assemble halftone" data-il aria-hidden="true">
-<span class="il-deco dc-paw1"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-deco dc-paw2"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-deco dc-star1">★</span>
-<span class="il-deco dc-star2">✦</span>
-<div class="il-stage">
-<div class="il-frame"></div>
-<div class="il-piece p-badge" style="--fx:-26vw; --fy:-14vh; --fr:-38deg;"><span>✕</span></div>
-<div class="il-piece p-bar" style="--fx:0vw; --fy:22vh; --fr:5deg;"><i></i></div>
-<div class="il-piece p-paw" style="--fx:24vw; --fy:-16vh; --fr:30deg;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></div>
-<div class="il-piece p-star" style="--fx:-13vw; --fy:19vh; --fr:80deg;">★</div>
-<div class="il-piece p-sq s1" style="--fx:30vw; --fy:13vh; --fr:45deg;"></div>
-<div class="il-piece p-sq s2" style="--fx:-33vw; --fy:7vh; --fr:-60deg;"></div>
-<div class="il-piece p-x" style="--fx:9vw; --fy:-23vh; --fr:120deg;">✕</div>
-</div>
-</div>
-</div>
-
 <!-- About -->
 <div class="band">
 <section class="section" id="about">
@@ -1538,31 +1495,13 @@ X POST
 <p>語尾が「ニャン」の猫系ストリーマー。一人称はメガちゃん。とにかく元気いっぱい！得意技は<span class="pop" style="color:var(--pop)">うるとらねこぱんち</span>。（自称）夢は「大金持ちになること！」らしい。</p>
 </div>
 
-<!-- Interlude 03 · About → Costume -->
-<div class="il-pin">
-<div class="interlude il-paws" data-il data-il-type="steps" aria-hidden="true">
-<span class="il-blob bl-a"></span>
-<span class="il-blob bl-b"></span>
-<span class="il-paw c-deep" data-step="0" data-rot="-14" style="left:2%; top:12%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-paper" data-step="1" data-rot="12" style="left:13%; top:58%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-deep" data-step="2" data-rot="-10" style="left:24%; top:20%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-paper" data-step="3" data-rot="16" style="left:35%; top:66%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-deep" data-step="4" data-rot="-16" style="left:46%; top:16%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-paper" data-step="5" data-rot="10" style="left:57%; top:60%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-deep" data-step="6" data-rot="-12" style="left:68%; top:24%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-paw c-paper" data-step="7" data-rot="14" style="left:79%; top:70%;"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-pawgoal"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-spark sp-c">★</span>
-</div>
-</div>
-
 <div class="gallery">
 <div class="gallery-stage" id="costumePanel" role="tabpanel" aria-label="選択中の衣装プレビュー" data-reveal>
 <div class="stage-dots halftone" aria-hidden="true"></div>
 <span class="stage-no" id="stageNo">01</span>
 <span class="stage-tag">COSTUME ARCHIVE</span>
 <div class="stage-img-wrap">
-<img class="stage-img" id="stageImg" src="assets/S25.webp" alt="メガ・ウルトラギガ 衣装1の立ち絵" width="1510" height="2777" loading="lazy" decoding="async" />
+<img class="stage-img" id="stageImg" data-protect src="assets/S25.webp" alt="メガ・ウルトラギガ 衣装1の立ち絵" width="1510" height="2777" loading="lazy" decoding="async" />
 </div>
 </div>
 <div class="gallery-side" data-reveal>
@@ -1614,17 +1553,6 @@ X POST
 </section>
 </div>
 
-<!-- Interlude 04 · Costume → History -->
-<div class="il-pin">
-<div class="interlude il-eq" data-il data-il-type="eq" aria-hidden="true">
-<span class="il-pawmega pm-eq"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<div class="il-eq-topline"><i></i></div>
-<div class="il-beats"><i style="--d:0"></i><i style="--d:.09"></i><i style="--d:.18"></i><i style="--d:.27"></i><i style="--d:.36"></i><i style="--d:.45"></i><i style="--d:.54"></i><i style="--d:.63"></i><i style="--d:.72"></i><i style="--d:.81"></i></div>
-<div class="il-bars"><i data-eq style="--h:.55"></i><i data-eq style="--h:.82"></i><i data-eq style="--h:.38"></i><i data-eq style="--h:.95"></i><i data-eq style="--h:.62"></i><i data-eq style="--h:.44"></i><i data-eq style="--h:.78"></i><i data-eq style="--h:1"></i><i data-eq style="--h:.5"></i><i data-eq style="--h:.3"></i><i data-eq style="--h:.86"></i><i data-eq style="--h:.66"></i><i data-eq style="--h:.48"></i><i data-eq style="--h:.92"></i><i data-eq style="--h:.36"></i><i data-eq style="--h:.72"></i><i data-eq style="--h:.58"></i><i data-eq style="--h:.88"></i><i data-eq style="--h:.42"></i><i data-eq style="--h:.75"></i><i data-eq style="--h:.52"></i><i data-eq style="--h:.97"></i><i data-eq style="--h:.6"></i><i data-eq style="--h:.34"></i><i data-eq style="--h:.84"></i><i data-eq style="--h:.68"></i></div>
-<div class="il-eq-base"></div>
-</div>
-</div>
-
 <!-- History -->
 <section class="section" id="history" style="padding-top:20px;">
 <div class="section-head" data-reveal data-ghost="03">
@@ -1645,24 +1573,6 @@ X POST
 </button>
 </div>
 </section>
-
-<!-- Interlude 05 · History → Video -->
-<div class="il-pin">
-<div class="interlude il-wave" data-il aria-hidden="true">
-<span class="il-pawmega pm-wave"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-<line class="w-base" x1="0" y1="110" x2="1200" y2="110" />
-<path class="w2" pathLength="100" d="M0,110 C120,58 240,162 360,110 C480,58 600,162 720,110 C840,58 960,162 1080,110 C1140,84 1170,96 1200,110" />
-<path class="w1" pathLength="100" d="M0,110 L60,110 L84,58 L108,162 L132,110 L240,110 L264,38 L288,182 L312,110 L430,110 L454,68 L478,152 L502,110 L640,110 L664,28 L688,192 L712,110 L850,110 L874,64 L898,156 L922,110 L1040,110 L1064,50 L1088,170 L1112,110 L1200,110" />
-<circle class="w-dot wd-lime" style="--d:.04" cx="84" cy="58" r="9" />
-<circle class="w-dot wd-pop" style="--d:.19" cx="264" cy="38" r="10" />
-<circle class="w-dot wd-lav" style="--d:.35" cx="454" cy="68" r="8" />
-<circle class="w-dot wd-lime" style="--d:.53" cx="664" cy="28" r="11" />
-<circle class="w-dot wd-pop" style="--d:.7" cx="874" cy="64" r="9" />
-<circle class="w-dot wd-lav" style="--d:.86" cx="1064" cy="50" r="10" />
-</svg>
-</div>
-</div>
 
 <!-- Video -->
 <div class="band">
@@ -1742,27 +1652,6 @@ X POST
 </section>
 </div>
 
-<!-- Interlude 06 · Recommended → Links -->
-<div class="il-pin">
-<div class="interlude il-connect" data-il data-il-type="steps" aria-hidden="true">
-<span class="il-pawmega pm-connect"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-minipaw mp1" style="--d:.28"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-minipaw mp2" style="--d:.52"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<span class="il-minipaw mp3" style="--d:.76"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<div class="il-net">
-<span class="il-node" data-step="0" data-step-t="pop"></span>
-<span class="il-seg" data-step="1" data-step-t="growx"></span>
-<span class="il-node mid" data-step="2" data-step-t="pop"></span>
-<span class="il-seg" data-step="3" data-step-t="growx"></span>
-<span class="il-node big" data-step="4" data-step-t="pop"></span>
-<span class="il-seg" data-step="5" data-step-t="growx"></span>
-<span class="il-node mid" data-step="6" data-step-t="pop"></span>
-<span class="il-seg" data-step="7" data-step-t="growx"></span>
-<span class="il-node" data-step="8" data-step-t="pop"></span>
-</div>
-</div>
-</div>
-
 <!-- Links -->
 <section class="section" id="links">
 <div class="section-head" data-reveal data-ghost="05">
@@ -1807,7 +1696,7 @@ X POST
 <div class="faq-list">
 <details class="faq-item" data-reveal>
 <summary><span class="faq-no">Q.01</span><span class="faq-q">メガ・ウルトラギガってどんな配信者？</span><span class="faq-mark" aria-hidden="true"></span></summary>
-<div class="faq-a"><p>321.inc所属の猫系ストリーマーです。一人称は「メガちゃん」で、語尾が「ニャン」。とにかく元気いっぱい。目標はLive 3D化とS帯、夢は「大金持ちになること」です。</p></div>
+<div class="faq-a"><p>321.inc所属の猫系ストリーマー。一人称は「メガちゃん」で、語尾が「ニャン」。とにかく元気いっぱいで目標はLive 3D化とS帯、夢は「大金持ちになること」らしい。</p></div>
 </details>
 <details class="faq-item" data-reveal>
 <summary><span class="faq-no">Q.02</span><span class="faq-q">どこで配信してる？</span><span class="faq-mark" aria-hidden="true"></span></summary>
@@ -1827,19 +1716,6 @@ X POST
 </details>
 </div>
 </section>
-
-<!-- Interlude 07 · Faq → Guideline -->
-<div class="il-pin">
-<div class="interlude il-rules" data-il data-il-type="steps" aria-hidden="true">
-<span class="il-pawmega pm-rules"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="67" rx="25" ry="19"/><ellipse cx="21" cy="43" rx="9" ry="13" transform="rotate(-18 21 43)"/><ellipse cx="40" cy="31" rx="9.5" ry="14"/><ellipse cx="60" cy="31" rx="9.5" ry="14"/><ellipse cx="79" cy="43" rx="9" ry="13" transform="rotate(18 79 43)"/></svg></span>
-<div class="il-rule-rows">
-<div class="il-rule-row"><span class="il-rule-x" data-step="0" data-step-t="pop">✕</span><span class="il-rule-line" data-step="1" data-step-t="growx"></span><span class="il-rule-dot" style="--d:.16"></span></div>
-<div class="il-rule-row" style="margin-left:6%;"><span class="il-rule-x" data-step="2" data-step-t="pop">✕</span><span class="il-rule-line" data-step="3" data-step-t="growx"></span><span class="il-rule-dot" style="--d:.38"></span></div>
-<div class="il-rule-row" style="margin-left:3%;"><span class="il-rule-x" data-step="4" data-step-t="pop">✕</span><span class="il-rule-line" data-step="5" data-step-t="growx"></span><span class="il-rule-dot" style="--d:.6"></span></div>
-<div class="il-rule-row" style="margin-left:9%;"><span class="il-rule-x" data-step="6" data-step-t="pop">✕</span><span class="il-rule-line" data-step="7" data-step-t="growx"></span><span class="il-rule-dot" style="--d:.82"></span></div>
-</div>
-</div>
-</div>
 
 <!-- Guideline -->
 <div class="band">
@@ -1884,7 +1760,7 @@ X POST
 <div class="footer-foil" aria-hidden="true"></div>
 <div class="footer-inner">
 <button class="to-top" id="toTop" aria-label="トップへ戻る">↑</button>
-<p class="footer-word"><span class="visually-hidden">メガ・ウルトラギガ</span><img class="footer-logo" src="assets/rogo1.webp" alt="" width="660" height="251" loading="lazy" decoding="async" /></p>
+<p class="footer-word"><span class="visually-hidden">メガ・ウルトラギガ</span><img class="footer-logo" data-protect src="assets/rogo1.webp" alt="" width="660" height="251" loading="lazy" decoding="async" /></p>
 <p class="footer-word-en">MEGA ULTRA GIGA — UNOFFICIAL FAN SITE</p>
 <nav aria-label="フッターナビゲーション">
 <ul class="footer-nav">
@@ -1939,247 +1815,6 @@ X POST
 
 <style>
   
-  
-  @property --p{ syntax:"<number>"; inherits:true; initial-value:1; }
-  .il-pin{ position:relative; height:340svh; }
-  @media (max-width:640px){ .il-pin{ height:320svh; } }
-  .interlude{ --p:1; --il-fg:var(--ink-soft); position:sticky; top:0; height:100svh; overflow:hidden; }
-  
-  .il-pawmega{
-    position:absolute; z-index:1; pointer-events:none; aspect-ratio:1;
-    width:clamp(220px,38vw,420px);
-    opacity:calc(.04 + var(--p) * .13);
-    transform:rotate(calc(-16deg + var(--p) * 22deg)) scale(calc(.92 + var(--p) * .12));
-  }
-  .il-pawmega svg{ width:100%; height:100%; display:block; fill:currentColor; }
-  .pm-stream{ right:-4%; top:6%; color:var(--stream); }
-  .pm-eq{ right:-3%; top:3%; color:var(--stream-hi); }
-  .pm-wave{ left:-3%; bottom:-7%; width:clamp(180px,30vw,340px); color:var(--lav); }
-  .pm-connect{ left:-4%; bottom:-9%; color:var(--lav); }
-  .pm-rules{ right:-3%; top:5%; width:clamp(180px,30vw,320px); color:var(--lav); }
-  .il-spark{
-    position:absolute; z-index:2; line-height:1; pointer-events:none;
-    opacity:calc(var(--p) * 1.5 - .45);
-  }
-  .sp-a{ left:10%; top:15%; font-size:clamp(26px,4.5vw,44px); color:var(--gold-bright);
-    transform:rotate(calc(var(--p) * 40deg)) scale(calc(.5 + var(--p) * .6)); }
-  .sp-b{ right:14%; bottom:23%; font-size:clamp(20px,3.4vw,34px); color:var(--pop);
-    transform:rotate(calc(var(--p) * -30deg)) scale(calc(.5 + var(--p) * .6)); }
-  .sp-c{ left:63%; top:7%; font-size:clamp(24px,4vw,40px); color:var(--pop);
-    transform:rotate(calc(var(--p) * 34deg)) scale(calc(.5 + var(--p) * .6)); }
-
-  
-  .il-stream{ --il-fg:#CFC2F5; background:var(--night); color:#F6F3FF; }
-  
-  .il-dots{
-    position:absolute; left:clamp(16px,6vw,72px); right:clamp(16px,6vw,72px); top:42%; z-index:2;
-    display:flex; align-items:center; justify-content:space-between; pointer-events:none;
-  }
-  .il-dots i{
-    width:clamp(11px,1.8vw,17px); aspect-ratio:1; border-radius:50%; flex:none;
-    background:var(--stream-hi);
-    opacity:calc((var(--p) - var(--d)) * 5);
-    transform:translateY(calc(var(--y) * var(--p))) scale(calc(.45 + var(--p) * .55));
-  }
-  .il-dots i:nth-child(4n+2){ background:var(--pop); }
-  .il-dots i:nth-child(4n+3){ background:#F6F3FF; }
-  .il-dots i:nth-child(4n){ background:var(--gold-bright); }
-  @media (prefers-color-scheme: light){
-    .il-dots i:nth-child(4n+3){ background:var(--deep); }
-    .il-beats i:nth-child(4n+3){ background:var(--deep); }
-  }
-  
-  .il-scanband{
-    position:absolute; left:0; right:0; top:0; z-index:2; height:24%; pointer-events:none;
-    transform:translateY(calc(var(--p) * 100svh - 24svh));
-    background:linear-gradient(to top, color-mix(in srgb, var(--gold-bright) 13%, transparent), transparent);
-  }
-  .il-scan{
-    position:absolute; left:0; right:0; top:0; z-index:3; height:2px; pointer-events:none;
-    transform:translateY(calc(var(--p) * 100svh)); background:var(--gold-bright);
-    box-shadow:0 0 16px color-mix(in srgb, var(--gold-bright) 80%, transparent);
-  }
-  .il-progress{
-    position:absolute; left:clamp(16px,5vw,56px); right:clamp(16px,5vw,56px); bottom:76px; z-index:4;
-    height:2px; background:rgba(246,243,255,.18);
-  }
-  .il-progress i{ display:block; height:100%; transform-origin:left; transform:scaleX(var(--p));
-    background:linear-gradient(90deg,#6C2BD9,#B01ED0 55%,#9BE15D); }
-  .il-marquee{
-    position:absolute; left:0; right:0; bottom:0; z-index:4; overflow:hidden; padding:10px 0;
-    border-top:1px solid rgba(246,243,255,.25);
-  }
-  .il-marquee-track{ display:flex; width:max-content; animation:ilMarquee 28s linear infinite reverse; }
-  .il-marquee-track span{ font-family:"DotGothic16",monospace; font-size:12px; letter-spacing:.3em; padding-right:18px; white-space:nowrap; }
-  .il-marquee-track b{ color:var(--gold-bright); font-weight:400; }
-  @keyframes ilMarquee{ to{ transform:translateX(-50%); } }
-
-  
-  .il-assemble{ background-color:var(--paper-2); display:flex; align-items:center; justify-content:center; }
-  .il-stage{ position:relative; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:clamp(14px,4vw,46px); padding:24px 16px; }
-  .il-frame{ position:absolute; inset:-30px -14px; border:1.5px dashed var(--line-strong); opacity:calc(var(--p) * .75); pointer-events:none; }
-  .il-piece{
-    transform:translate(calc(var(--fx) * (1 - var(--p))), calc(var(--fy) * (1 - var(--p)))) rotate(calc(var(--fr) * (1 - var(--p))));
-    opacity:calc(.12 + .88 * var(--p)); will-change:transform;
-  }
-  .p-badge{
-    width:clamp(96px,17vw,180px); aspect-ratio:1; border-radius:26%;
-    background:var(--lav); color:#fff; display:flex; align-items:center; justify-content:center;
-    font-size:clamp(40px,7vw,68px); font-weight:900; box-shadow:7px 7px 0 var(--lav-soft);
-  }
-  .p-bar{ width:clamp(150px,30vw,380px); height:clamp(42px,7vw,68px); }
-  .p-bar i{ display:block; height:100%; transform:skewX(-14deg); border:1.5px solid var(--line-strong);
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 2px, transparent 2px 15px),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.28) 0 2px, transparent 2px 15px),
-      linear-gradient(90deg,#9BE15D,#65A30D 45%,#6C2BD9);
-  }
-  .p-paw{
-    width:clamp(96px,17vw,180px); aspect-ratio:1; border-radius:50%;
-    background:var(--card); border:1.5px solid var(--line-strong);
-    display:flex; align-items:center; justify-content:center; box-shadow:7px 7px 0 var(--lav-soft);
-  }
-  .p-paw svg{ width:58%; height:58%; fill:var(--lav); }
-  .p-star{ font-size:clamp(38px,6.5vw,64px); line-height:1; color:var(--gold-bright); text-shadow:3px 3px 0 var(--deep); }
-  .p-sq{ width:clamp(20px,3.4vw,30px); aspect-ratio:1; border:2px solid var(--line-strong); }
-  .p-sq.s1{ background:var(--pop); }
-  .p-sq.s2{ background:var(--gold-bright); }
-  .p-x{ font-size:clamp(26px,4.5vw,40px); font-weight:900; color:var(--stamp); line-height:1; }
-
-  
-  .il-paws{ --il-fg:var(--band-ink); }
-  .il-paw{ position:absolute; width:clamp(56px,10vw,96px); aspect-ratio:1; }
-  .il-paw svg{ width:100%; height:100%; display:block; }
-  .il-paw.c-deep svg{ fill:var(--deep); }
-  .il-paw.c-paper svg{ fill:#F6F3FF; }
-  @media (prefers-color-scheme: dark){ .il-paw.c-deep svg{ fill:var(--stream-hi); } }
-
-  
-  .il-eq{ --il-fg:#CFC2F5; background:var(--deep); display:flex; flex-direction:column; justify-content:flex-end; }
-  .il-eq-topline{ position:absolute; top:21%; left:clamp(16px,5vw,56px); right:clamp(16px,5vw,56px); height:2px; background:rgba(246,243,255,.16); }
-  .il-eq-topline i{ display:block; height:100%; background:var(--gold-bright); transform-origin:left; transform:scaleX(var(--p)); position:relative; }
-  .il-eq-topline i::after{ content:""; position:absolute; right:-5px; top:-4px; width:10px; height:10px; border-radius:50%; background:var(--gold-bright); }
-  .il-bars{ display:flex; align-items:flex-end; gap:clamp(3px,.8vw,7px); height:58svh; padding:0 clamp(16px,5vw,56px); border-bottom:2px solid rgba(246,243,255,.3); }
-  .il-bars i{ flex:1; height:100%; transform-origin:bottom; transform:scaleY(var(--h)); background:var(--stream-hi); border-radius:999px 999px 0 0; }
-  
-  .il-beats{
-    position:absolute; top:29%; left:clamp(16px,5vw,56px); right:clamp(16px,5vw,56px); z-index:2;
-    display:flex; justify-content:space-between; pointer-events:none;
-  }
-  .il-beats i{
-    width:clamp(12px,2vw,18px); aspect-ratio:1; border-radius:50%; flex:none;
-    background:var(--stream-hi);
-    opacity:calc((var(--p) - var(--d)) * 5);
-    transform:translateY(max(0px, calc((var(--d) - var(--p)) * 60px))) scale(calc(.5 + var(--p) * .5));
-  }
-  .il-beats i:nth-child(4n+2){ background:var(--pop); }
-  .il-beats i:nth-child(4n+3){ background:#F6F3FF; }
-  .il-beats i:nth-child(4n){ background:var(--gold-bright); }
-  .il-bars i:nth-child(4n+2){ background:var(--pop); }
-  .il-bars i:nth-child(4n+3){ background:#F6F3FF; }
-  .il-bars i:nth-child(4n){ background:var(--gold-bright); }
-  .il-eq-base{ height:clamp(18px,4vh,34px); }
-
-  
-  .il-wave{ background:var(--paper); display:flex; align-items:center;
-    border-top:1.5px solid var(--line-strong); border-bottom:1.5px solid var(--line-strong); }
-  .il-wave svg{ width:100%; height:min(52svh,440px); display:block; }
-  .il-wave .w-base{ stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 7; }
-  .il-wave .w1{ fill:none; stroke:var(--pop); stroke-width:3; stroke-linejoin:round; stroke-linecap:round;
-    stroke-dasharray:100; stroke-dashoffset:calc((1 - var(--p)) * 100); }
-  .il-wave .w2{ fill:none; stroke:var(--lav); stroke-width:2; opacity:.5; stroke-linejoin:round;
-    stroke-dasharray:100; stroke-dashoffset:calc((1 - var(--p)) * 100); }
-
-  
-  .il-connect{ --il-fg:#CFC2F5; background:var(--night); display:flex; align-items:center; }
-  .il-net{ display:flex; align-items:center; width:100%; box-sizing:border-box; padding:0 clamp(20px,7vw,90px); }
-  .il-node{ flex:none; border-radius:50%; border:2px solid var(--gold-bright); background:var(--night); width:20px; height:20px; }
-  .il-node.mid{ width:28px; height:28px; border-color:var(--pop); }
-  .il-node.big{ width:40px; height:40px; border-color:var(--stream-hi); }
-  .il-seg{ flex:1; height:2px; transform-origin:left center; background:linear-gradient(90deg,var(--lav),var(--gold-bright)); }
-
-  
-  .il-rules{ --il-fg:var(--ink-soft); background:var(--paper-3); display:flex; align-items:center; }
-  .il-rule-rows{ width:100%; box-sizing:border-box; padding:0 clamp(20px,7vw,90px); display:flex; flex-direction:column; gap:clamp(30px,8vh,72px); }
-  .il-rule-row{ display:flex; align-items:center; gap:16px; }
-  .il-rule-x{ font-weight:900; color:var(--stamp); font-size:26px; line-height:1; flex:none; }
-  .il-rule-line{ flex:1; height:2px; background:var(--ink); opacity:.55; transform-origin:left center; }
-  
-  .il-rule-dot{
-    flex:none; width:15px; height:15px; border-radius:50%;
-    border:1.5px solid var(--line-strong); background:var(--pop);
-    opacity:calc((var(--p) - var(--d)) * 4);
-    transform:scale(calc(.4 + var(--p) * .6));
-  }
-  .il-rule-row:nth-child(2) .il-rule-dot{ background:var(--lav); }
-  .il-rule-row:nth-child(3) .il-rule-dot{ background:var(--gold-bright); }
-  .il-rule-row:nth-child(4) .il-rule-dot{ background:var(--stream); }
-
-  
-  .il-deco{ position:absolute; z-index:1; pointer-events:none; opacity:calc(var(--p) * 1.4 - .3); }
-  .il-deco svg{ width:100%; height:100%; display:block; }
-  .dc-paw1{ left:5%; top:11%; width:clamp(54px,8vw,84px); aspect-ratio:1;
-    transform:rotate(calc(-18deg + var(--p) * 12deg)) scale(calc(.7 + var(--p) * .3)); }
-  .dc-paw1 svg{ fill:var(--lav); }
-  .dc-paw2{ right:6%; bottom:12%; width:clamp(44px,6.5vw,68px); aspect-ratio:1;
-    transform:rotate(calc(20deg - var(--p) * 14deg)) scale(calc(.7 + var(--p) * .3)); }
-  .dc-paw2 svg{ fill:var(--pop); }
-  .dc-star1{ left:13%; bottom:15%; font-size:clamp(28px,4.5vw,44px); line-height:1; color:var(--gold-bright);
-    text-shadow:3px 3px 0 var(--deep);
-    transform:rotate(calc(var(--p) * 36deg)) scale(calc(.6 + var(--p) * .5)); }
-  .dc-star2{ right:15%; top:13%; font-size:clamp(20px,3.2vw,32px); line-height:1; color:var(--pop);
-    transform:rotate(calc(var(--p) * -28deg)) scale(calc(.6 + var(--p) * .5)); }
-
-  
-  .il-blob{ position:absolute; z-index:0; border-radius:50%; pointer-events:none; }
-  .bl-a{ width:52vw; height:52vw; max-width:560px; max-height:560px; left:-10%; top:-14%;
-    background:radial-gradient(circle, color-mix(in srgb, var(--pop) 26%, transparent), transparent 68%);
-    opacity:calc(var(--p) * .85); transform:scale(calc(.75 + var(--p) * .35)); }
-  .bl-b{ width:44vw; height:44vw; max-width:480px; max-height:480px; right:-8%; bottom:-16%;
-    background:radial-gradient(circle, color-mix(in srgb, var(--gold-bright) 32%, transparent), transparent 68%);
-    opacity:calc(var(--p) * .85); transform:scale(calc(.75 + var(--p) * .35)); }
-  .il-pawgoal{
-    position:absolute; right:2.5%; top:33%; z-index:2;
-    width:clamp(62px,10.5vw,102px); aspect-ratio:1; border-radius:50%;
-    background:var(--gold-bright); border:1.5px solid var(--line-strong);
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:6px 6px 0 color-mix(in srgb, var(--deep) 35%, transparent);
-    opacity:calc(var(--p) * 1.7 - .65);
-    transform:rotate(calc(-10deg + var(--p) * 10deg)) scale(calc(.45 + var(--p) * .55));
-  }
-  .il-pawgoal svg{ width:60%; height:60%; display:block; fill:var(--deep); }
-
-  
-  .il-wave .w-dot{
-    transform-box:fill-box; transform-origin:center;
-    stroke:var(--paper); stroke-width:2.5;
-    opacity:calc((var(--p) - var(--d)) * 5);
-    transform:scale(calc(.35 + var(--p) * .65));
-  }
-  .il-wave .wd-lime{ fill:var(--gold-bright); }
-  .il-wave .wd-pop{ fill:var(--pop); }
-  .il-wave .wd-lav{ fill:var(--lav); }
-
-  
-  .il-minipaw{
-    position:absolute; z-index:2; width:clamp(40px,6vw,58px); aspect-ratio:1; pointer-events:none;
-    opacity:calc((var(--p) - var(--d)) * 4);
-  }
-  .il-minipaw svg{ width:100%; height:100%; display:block; }
-  .mp1{ left:30%; top:calc(50% - 112px);
-    transform:rotate(-14deg) translateY(max(0px, calc((var(--d) - var(--p)) * 44px))) scale(calc(.6 + var(--p) * .4)); }
-  .mp1 svg{ fill:var(--gold-bright); }
-  .mp2{ left:48%; top:calc(50% + 56px);
-    transform:rotate(12deg) translateY(min(0px, calc((var(--p) - var(--d)) * 44px))) scale(calc(.6 + var(--p) * .4)); }
-  .mp2 svg{ fill:var(--pop); }
-  .mp3{ left:66%; top:calc(50% - 112px);
-    transform:rotate(-10deg) translateY(max(0px, calc((var(--d) - var(--p)) * 44px))) scale(calc(.6 + var(--p) * .4)); }
-  .mp3 svg{ fill:var(--stream-hi); }
-
-  
-</style>
-<style>
-  
 
   
   .world{ position:fixed; inset:0; z-index:800; pointer-events:none; }
@@ -2226,7 +1861,6 @@ X POST
     transition:opacity .4s ease, border-color .4s ease;
   }
   .w-hud.dim{ opacity:0; }
-  body.il-active .w-hud{ border-color:var(--pop); }
   .w-hud-dot{
     width:7px; height:7px; border-radius:50%; background:var(--gold-bright); flex:none;
     position:relative;
@@ -2331,65 +1965,6 @@ X POST
     }
   }
 
-  
-  .interlude::before{
-    content:""; position:absolute; left:-10%; right:-10%; bottom:-3%; height:37%; z-index:0;
-    pointer-events:none;
-    background-image:
-      linear-gradient(rgba(168,124,232,.17) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(168,124,232,.17) 1px, transparent 1px);
-    background-size:100% 26px, 52px 100%;
-    transform:perspective(460px) rotateX(63deg) translateY(calc((1 - var(--p)) * 26px));
-    transform-origin:50% 100%;
-    -webkit-mask-image:linear-gradient(to top, #000 40%, transparent 95%);
-    mask-image:linear-gradient(to top, #000 40%, transparent 95%);
-  }
-  .il-assemble::before, .il-paws::before, .il-rules::before{
-    left:0; right:0; bottom:0; height:100%; transform:none;
-    background-image:radial-gradient(circle, color-mix(in srgb, var(--lav) 20%, transparent) 1.1px, transparent 1.3px);
-    background-size:13px 13px; opacity:.45;
-    -webkit-mask-image:none; mask-image:none;
-  }
-  .il-wave::before{
-    left:0; right:0; bottom:0; height:100%; transform:none;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--lav) 9%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--lav) 9%, transparent) 1px, transparent 1px);
-    background-size:34px 34px;
-    -webkit-mask-image:none; mask-image:none;
-  }
-  .il-bars, .il-net, .il-rule-rows, .il-wave svg{ position:relative; }
-  .il-stream::after, .il-eq::after, .il-connect::after{
-    content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
-    background:radial-gradient(120% 92% at 50% 42%, transparent 55%, rgba(6,3,18,.42) 100%);
-  }
-  .il-assemble::after, .il-paws::after, .il-wave::after, .il-rules::after{
-    content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
-    background:radial-gradient(120% 92% at 50% 42%, transparent 60%, color-mix(in srgb, var(--deep) 10%, transparent) 100%);
-  }
-  
-  .il-eq .il-eq-base{
-    background:linear-gradient(to bottom, color-mix(in srgb, var(--stream-hi) 22%, transparent), transparent);
-  }
-  
-  @media (prefers-color-scheme: light){
-    .il-stream::after, .il-eq::after, .il-connect::after{
-      background:radial-gradient(120% 92% at 50% 42%, transparent 58%, rgba(64,32,160,.14) 100%);
-    }
-    .interlude::before{
-      background-image:
-        linear-gradient(rgba(108,43,217,.13) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(108,43,217,.13) 1px, transparent 1px);
-    }
-    .il-assemble::before, .il-paws::before, .il-rules::before{
-      background-image:radial-gradient(circle, color-mix(in srgb, var(--lav) 20%, transparent) 1.1px, transparent 1.3px);
-    }
-    .il-wave::before{
-      background-image:
-        linear-gradient(color-mix(in srgb, var(--lav) 9%, transparent) 1px, transparent 1px),
-        linear-gradient(90deg, color-mix(in srgb, var(--lav) 9%, transparent) 1px, transparent 1px);
-    }
-  }
 </style>
 <!-- History Full Archive (全件ビュー) -->
 <div class="history-archive" id="historyArchive" role="dialog" aria-modal="true" aria-label="HISTORY 全件アーカイブ" aria-hidden="true">
@@ -2698,7 +2273,7 @@ X POST
   });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 <script>
 (function(){
@@ -3190,131 +2765,7 @@ X POST
   }
 })();
 </script>
-<script>
 
-(function(){
-  "use strict";
-  var stageEls = Array.prototype.slice.call(document.querySelectorAll("[data-il]"));
-  if (!stageEls.length) return;
-  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-  var RATE = 1.2; 
-  
-  var scenes = stageEls.map(function(el){
-    return {
-      el: el,
-      track: el.parentElement || el,
-      type: el.getAttribute("data-il-type"),
-      steps: Array.prototype.slice.call(el.querySelectorAll("[data-step]")),
-      bars: Array.prototype.slice.call(el.querySelectorAll("[data-eq]")),
-      lastP: null
-    };
-  });
-  function applyP(sc, p){
-    sc.lastP = p;
-    sc.el.style.setProperty("--p", p.toFixed(3));
-    if (sc.type === "steps") {
-      var n = sc.steps.length;
-      sc.steps.forEach(function(s){
-        var idx = parseInt(s.getAttribute("data-step"), 10) || 0;
-        var start = (idx / Math.max(1, n)) * 0.72;
-        var local = clamp01((p - start) / 0.2);
-        var t = s.getAttribute("data-step-t");
-        if (t === "growx") {
-          s.style.transform = "scaleX(" + local.toFixed(3) + ")";
-        } else if (t === "pop") {
-          s.style.opacity = local.toFixed(3);
-          s.style.transform = "scale(" + (0.3 + 0.7 * local).toFixed(3) + ")";
-        } else {
-          var rot = s.getAttribute("data-rot") || "0";
-          s.style.opacity = local.toFixed(3);
-          s.style.transform = "rotate(" + rot + "deg) translateY(" + ((1 - local) * 16).toFixed(1) + "px) scale(" + (0.72 + 0.28 * local).toFixed(3) + ")";
-        }
-      });
-    } else if (sc.type === "eq") {
-      sc.bars.forEach(function(b, i){
-        var h = parseFloat(b.style.getPropertyValue("--h")) || 0.6;
-        var local = clamp01(p * 1.35 - i * 0.012);
-        b.style.transform = "scaleY(" + (0.05 + local * (h - 0.05)).toFixed(3) + ")";
-      });
-    }
-  }
-  
-  function targetOf(sc){
-    var vh = window.innerHeight;
-    var r = sc.track.getBoundingClientRect();
-    if (r.bottom <= 0) return { p:1, visible:false };
-    if (r.top >= vh) return { p:0, visible:false };
-    var travel = r.height - vh;
-    return { p: travel > 0 ? clamp01(-r.top / travel) : 1, visible:true };
-  }
-  var chaseOn = false, lastT = 0;
-  function chaseFrame(now){
-    var dt = Math.min(100, now - lastT); 
-    lastT = now;
-    var step = RATE * dt / 1000;
-    var busy = false;
-    scenes.forEach(function(sc){
-      var t = targetOf(sc);
-      if (!t.visible){
-        
-        if (sc.lastP !== t.p) applyP(sc, t.p);
-        return;
-      }
-      if (sc.lastP === null){ applyP(sc, t.p); return; }
-      var d = t.p - sc.lastP;
-      if (d === 0) return;
-      
-      var next = Math.abs(d) <= step ? t.p : sc.lastP + (d > 0 ? step : -step);
-      applyP(sc, next);
-      if (next !== t.p) busy = true;
-    });
-    if (busy) requestAnimationFrame(chaseFrame);
-    else chaseOn = false;
-  }
-  function update(){
-    if (chaseOn) return;
-    chaseOn = true;
-    lastT = performance.now();
-    requestAnimationFrame(chaseFrame);
-  }
-  window.addEventListener("scroll", update, { passive:true });
-  window.addEventListener("resize", update);
-  if ("onscrollend" in window) window.addEventListener("scrollend", update, { passive:true });
-  update();
-})();
-</script>
-<script>
-
-(function(){
-  "use strict";
-  var stages = document.querySelectorAll("[data-il]");
-  if (!stages.length) return;
-  var active = false, ticking = false;
-  function check(){
-    ticking = false;
-    var vh = window.innerHeight;
-    var need = active ? 0.72 : 0.9;
-    var covered = false;
-    for (var i = 0; i < stages.length; i++){
-      var r = stages[i].getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
-      var cover = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vh;
-      if (cover >= need) { covered = true; break; }
-    }
-    if (covered !== active){
-      active = covered;
-      document.body.classList.toggle("il-active", active);
-    }
-  }
-  function onScroll(){
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(check);
-  }
-  window.addEventListener("scroll", onScroll, { passive:true });
-  window.addEventListener("resize", onScroll);
-  check();
-})();
-</script>
 <script>
 
 (function(){
@@ -3323,7 +2774,6 @@ X POST
   var pendingReveal = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
   var timeline = document.getElementById("timeline");
   var pendingTl = timeline ? Array.prototype.slice.call(timeline.querySelectorAll(".tl-item:not(.tl-on), .tl-year:not(.tl-on)")) : [];
-  var stages = Array.prototype.slice.call(document.querySelectorAll("[data-il]"));
 
   function sweep(settlePass){
     var vh = window.innerHeight;
@@ -3357,21 +2807,6 @@ X POST
     }
   }
 
-  function headerBackstop(){
-    if (!stages.length) return;
-    var vh = window.innerHeight;
-    var active = document.body.classList.contains("il-active");
-    var need = active ? 0.72 : 0.9; 
-    var covered = false;
-    for (var i = 0; i < stages.length; i++){
-      var r = stages[i].getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
-      var cover = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vh;
-      if (cover >= need){ covered = true; break; }
-    }
-    if (covered !== active) document.body.classList.toggle("il-active", covered);
-  }
-
   var ticking = false, settleTimer = 0;
   function onScroll(){
     if (!ticking){
@@ -3379,17 +2814,18 @@ X POST
       requestAnimationFrame(function(){ ticking = false; sweep(false); });
     }
     if (settleTimer) clearTimeout(settleTimer);
-    settleTimer = setTimeout(function(){ sweep(true); headerBackstop(); }, 160);
+    settleTimer = setTimeout(function(){ sweep(true); }, 160);
   }
   window.addEventListener("scroll", onScroll, { passive:true });
-  window.addEventListener("resize", function(){ sweep(true); headerBackstop(); });
+  window.addEventListener("resize", function(){ sweep(true); });
   if ("onscrollend" in window) window.addEventListener("scrollend", function(){
     if (settleTimer) clearTimeout(settleTimer);
-    sweep(true); headerBackstop();
+    sweep(true);
   }, { passive:true });
   sweep(true);
 })();
 </script>
+
 <script>
 
 (function(){
@@ -3698,7 +3134,7 @@ X POST
   "use strict";
   function onImg(e){
     var t = e.target;
-    return t && t.closest && t.closest("img");
+    return t && t.closest && t.closest("img, canvas.pview, .pshield");
   }
   document.addEventListener("contextmenu", function(e){
     if (onImg(e)) e.preventDefault();
@@ -3723,7 +3159,7 @@ X POST
   
   .anim-off, .anim-off *, .anim-off::before, .anim-off::after,
   .anim-off *::before, .anim-off *::after{ animation-play-state:paused !important; }
-  .marquee-track, .il-marquee-track, .footer-ghost span{ will-change:transform; }
+  .marquee-track, .footer-ghost span{ will-change:transform; }
 </style>
 <script>
 
@@ -3731,7 +3167,7 @@ X POST
   "use strict";
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var targets = document.querySelectorAll(".hero, .marquee, .interlude, footer");
+  var targets = document.querySelectorAll(".hero, .marquee, footer");
   if (!targets.length) return;
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
@@ -3739,6 +3175,159 @@ X POST
     });
   }, { rootMargin:"160px 0px" });
   targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
+<style>
+  
+  .pwrap{ position:relative; display:inline-block; max-width:100%; line-height:0; vertical-align:top; -webkit-touch-callout:none; }
+  .pwrap canvas.pview{ display:block; }
+  .pshield{ position:absolute; inset:0; z-index:2; background:transparent; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
+  img.guard-hidden{ display:none !important; }
+  #loader .ld-logo-frame .pwrap{ display:block; width:100%; }
+  #loader .ld-logo-frame canvas.pview{ width:100%; height:auto; animation:ldLogoSettle 1.1s ease both .15s; }
+  .hero-logo .logo-plate .pwrap{ display:block; width:100%; }
+  .hero-logo .logo-plate canvas.pview{ width:100%; height:auto; }
+  .hero-art canvas.pview{ position:relative; height:min(58svh,560px); width:auto; max-width:92vw; object-fit:contain; filter:drop-shadow(14px 18px 0 rgba(108,43,217,.22)); }
+  @media (min-width:960px){ .hero-art canvas.pview{ height:min(76svh,720px); } }
+  .news-card .news-img .pwrap{ display:block; width:100%; height:100%; }
+  .news-card .news-img canvas.pview{ width:100%; height:100%; min-height:170px; object-fit:cover; }
+  .gallery-stage .pwrap{ height:100%; }
+  .gallery-stage canvas.pview.stage-img{ height:100%; width:auto; max-width:94%; object-fit:contain; filter:drop-shadow(10px 14px 0 rgba(108,43,217,.2)); }
+</style>
+<script>
+
+(function(){
+  "use strict";
+  function altPath(p){
+    if (!p) return null;
+    if (p.indexOf("assets/") === 0) return p.slice(7);
+    if (p.indexOf("./assets/") === 0) return p.slice(9);
+    if (p.indexOf("/") === -1 && /\.(webp|png|jpe?g|ico|gif|svg)$/i.test(p)) return "assets/" + p;
+    return null;
+  }
+  function protect(img){
+    var wrap = document.createElement("span");
+    wrap.className = "pwrap";
+    var canvas = document.createElement("canvas");
+    function syncClass(){
+      var cls = img.className.split(/\s+/).filter(function(c){ return c && c !== "guard-hidden"; }).join(" ");
+      canvas.className = (cls ? cls + " " : "") + "pview";
+    }
+    syncClass();
+    canvas.style.cssText = img.style.cssText || "";
+    var alt = img.getAttribute("alt") || "";
+    if (alt) { canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", alt); }
+    else { canvas.setAttribute("aria-hidden", "true"); }
+    var shield = document.createElement("span");
+    shield.className = "pshield";
+    shield.setAttribute("aria-hidden", "true");
+    wrap.appendChild(canvas);
+    wrap.appendChild(shield);
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    var currentSrc = null, token = 0;
+    function drawFrom(image){
+      try {
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        ctx.drawImage(image, 0, 0);
+        if (!wrap.isConnected && img.parentNode) img.parentNode.insertBefore(wrap, img.nextSibling);
+        img.classList.add("guard-hidden");
+      } catch (e) {
+        img.classList.remove("guard-hidden");
+      }
+    }
+    function load(src){
+      if (!src || src === currentSrc) return;
+      currentSrc = src;
+      var my = ++token;
+      var im = new Image();
+      im.onload = function(){ if (my === token) drawFrom(im); };
+      im.onerror = function(){
+        if (my !== token) return;
+        var alt2 = altPath(src);
+        if (alt2 && alt2 !== src) { currentSrc = null; load(alt2); }
+      };
+      im.src = src;
+    }
+    load(img.getAttribute("src"));
+    if ("MutationObserver" in window) {
+      new MutationObserver(function(list){
+        list.forEach(function(mt){
+          if (mt.attributeName === "src") load(img.getAttribute("src"));
+          else if (mt.attributeName === "class") syncClass();
+          else if (mt.attributeName === "style") canvas.style.cssText = img.style.cssText || "";
+        });
+      }).observe(img, { attributes:true, attributeFilter:["src", "class", "style"] });
+    }
+  }
+  document.querySelectorAll("img[data-protect]").forEach(function(img){
+    try { protect(img); } catch (e) {  }
+  });
+})();
+</script>
+<script>
+
+(function(){
+  "use strict";
+  var core = { errors: [], perf: {} };
+  window.MegaCore = core;
+  window.addEventListener("error", function(e){
+    try {
+      core.errors.push({ message: String((e && e.message) || "error"), line: (e && e.lineno) || 0 });
+      if (core.errors.length > 20) core.errors.shift();
+    } catch (ignore) {}
+  }, true);
+  window.addEventListener("unhandledrejection", function(e){
+    try {
+      var r = e && e.reason;
+      core.errors.push({ message: "unhandledrejection: " + String((r && r.message) || r || "") });
+      if (core.errors.length > 20) core.errors.shift();
+    } catch (ignore) {}
+  });
+  try {
+    var navs = performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
+    var nav = navs && navs[0];
+    if (nav) {
+      core.perf.ttfb = Math.round(nav.responseStart);
+      core.perf.domContentLoaded = Math.round(nav.domContentLoadedEventEnd);
+      core.perf.loadEvent = Math.round(nav.loadEventEnd);
+    }
+    var lcp = 0, cls = 0;
+    if ("PerformanceObserver" in window) {
+      try {
+        new PerformanceObserver(function(list){
+          list.getEntries().forEach(function(en){ if (en.startTime) lcp = en.startTime; });
+        }).observe({ type: "largest-contentful-paint", buffered: true });
+      } catch (ignore) {}
+      try {
+        new PerformanceObserver(function(list){
+          list.getEntries().forEach(function(en){ if (!en.hadRecentInput) cls += en.value; });
+        }).observe({ type: "layout-shift", buffered: true });
+      } catch (ignore) {}
+    }
+    var reported = false;
+    function report(){
+      if (reported) return;
+      reported = true;
+      try {
+        core.perf.lcp = Math.round(lcp);
+        core.perf.cls = Math.round(cls * 1000) / 1000;
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "web_vitals", {
+            lcp_ms: core.perf.lcp,
+            cls: core.perf.cls,
+            ttfb_ms: core.perf.ttfb || 0,
+            non_interaction: true
+          });
+        }
+      } catch (ignore) {}
+    }
+    window.addEventListener("load", function(){ setTimeout(report, 3000); });
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "hidden") report();
+    });
+  } catch (ignore) {}
 })();
 </script>
 </body>
