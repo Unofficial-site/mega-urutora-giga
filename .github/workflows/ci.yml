@@ -21,6 +21,8 @@ jobs:
         run: npm run check:data
       - name: Build
         run: npm run build
+      - name: Verify CSP hashes
+        run: npm run check:csp
       - name: Validate JSON-LD
         run: npm run check:jsonld
       - name: Check local links in dist
