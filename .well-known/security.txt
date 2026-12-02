@@ -1,4 +1,0 @@
-Contact: https://forms.gle/FDXiHb7BjvocTFKm9
-Expires: 2027-11-30T00:00:00.000Z
-Canonical: https://unofficial-site.github.io/mega-urutora-giga/.well-known/security.txt
-Preferred-Languages: ja, en
