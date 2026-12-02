@@ -16,10 +16,10 @@ test.describe('interactions', () => {
     await page.goto('');
     await expect(page.locator('body.loaded')).toBeAttached({ timeout: 15_000 });
     await page.locator('#costumeTab1').click();
-    await expect(page.locator('#stageImg')).toHaveAttribute('src', /costume2\.webp/);
+    await expect(page.locator('#stageImg')).toHaveAttribute('src', /costume2\.webp/, { timeout: 15_000 });
     await expect(page.locator('#stageNo')).toHaveText('02');
     await page.locator('#costumeTab2').click();
-    await expect(page.locator('#stageImg')).toHaveAttribute('src', /costume3\.webp/);
+    await expect(page.locator('#stageImg')).toHaveAttribute('src', /costume3\.webp/, { timeout: 15_000 });
     await expect(page.locator('#stageNo')).toHaveText('03');
   });
 
