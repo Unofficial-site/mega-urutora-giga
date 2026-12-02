@@ -366,10 +366,15 @@
         stageNo.textContent = c.no;
         stageImg.classList.remove("swap-out");
       }
+      var swapped = false;
+      function swapOnce(){ if (swapped) return; swapped = true; swap(); }
       if (document.startViewTransition && !reduced) {
         stageImg.classList.add("swap-out");
         setTimeout(function(){
-          document.startViewTransition(function(){ swap(); stageImg.classList.remove("swap-out"); });
+          try {
+            document.startViewTransition(function(){ swapOnce(); stageImg.classList.remove("swap-out"); });
+          } catch (err) { swapOnce(); }
+          setTimeout(swapOnce, 600);
         }, 120);
       } else if (!reduced) {
         stageImg.classList.add("swap-out");
