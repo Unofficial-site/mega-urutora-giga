@@ -20,3 +20,16 @@ test.describe('degraded (external services down)', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('video fallback (embed host reachable)', () => {
+  test('fallback note stays hidden when youtube answers', async ({ page }) => {
+    const others = /googletagmanager|google-analytics|platform\.twitter|platform\.x\.com|syndication|googleapis|gstatic|jsdelivr|fonts\.googleapis/;
+    await page.route(others, (r) => r.abort());
+    await page.route(/youtube\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>ok</body></html>' }));
+    await page.goto('');
+    await expect(page.locator('body.loaded')).toBeAttached({ timeout: 20_000 });
+    await page.locator('#video').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(3000);
+    await expect(page.locator('#videoFallback')).toBeHidden();
+  });
+});

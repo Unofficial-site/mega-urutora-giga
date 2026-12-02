@@ -294,6 +294,7 @@
   .hero-art img{
     position:relative; height:min(58svh,560px); width:auto; max-width:92vw; object-fit:contain;
     filter:drop-shadow(14px 18px 0 rgba(108,43,217,.22));
+    transform:translateZ(0);
   }
   @media (min-width:960px){ .hero-art img{ height:min(76svh,720px); } }
   .hero-badge{
@@ -410,6 +411,10 @@
   .hero-art .art-ring{ animation:ringSpin 46s linear infinite; }
   @keyframes ringSpin{ to{ transform:translateX(-50%) rotate(360deg); } }
   .hero-art .art-ring2{ position:absolute; bottom:14%; left:50%; transform:translateX(-50%); width:min(62%,340px); aspect-ratio:1; border-radius:var(--radius-circle); border:1px solid var(--gold); opacity:.5; animation:ringSpinR 30s linear infinite; }
+  /* Ambient hero motion stays paused until the intro has finished, so the
+     loader-to-hero transition never competes with infinite animations. */
+  .hero::after, .hero-art .art-ring, .hero-art .art-ring2, .hero-badge{ animation-play-state:paused; }
+  body.intro-done .hero::after, body.intro-done .hero-art .art-ring, body.intro-done .hero-art .art-ring2, body.intro-done .hero-badge{ animation-play-state:running; }
   @keyframes ringSpinR{ to{ transform:translateX(-50%) rotate(-360deg); } }
 
   

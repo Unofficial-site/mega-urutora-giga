@@ -114,6 +114,7 @@
     document.body.classList.add("loaded");
     loaderLock(false); 
     heroIntro();
+    setTimeout(function(){ document.body.classList.add("intro-done"); }, 1700);
     setTimeout(function(){ loader.style.display = "none"; }, 1050);
   }
 
