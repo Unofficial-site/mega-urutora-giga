@@ -9,7 +9,8 @@
   "name": "mega-urutora-giga-fansite",
   "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "astro build && node tools/inject-csp-hashes.mjs",
+    "check:csp": "node tools/check-csp-hashes.mjs",
     "check:jsonld": "node tools/check-jsonld.mjs",
     "check:links": "node tools/check-links.mjs",
     "dev": "astro dev",
