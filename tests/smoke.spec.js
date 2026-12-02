@@ -49,7 +49,14 @@ test.describe('fan site smoke', () => {
   test('no critical accessibility violations (axe-core)', async ({ page }) => {
     await page.goto('');
     await expect(page.locator('body.loaded')).toBeAttached({ timeout: 15_000 });
-    const results = await new AxeBuilder({ page }).analyze();
+    // Third-party embed internals (YouTube / X players) are outside this
+    // site's control, so axe does not descend into those iframes; the
+    // iframe elements' own attributes in our markup are still audited
+    // through the DOM checks in the other specs.
+    const results = await new AxeBuilder({ page })
+      .exclude('#video iframe')
+      .exclude('.x-embed iframe')
+      .analyze();
     const critical = results.violations.filter((v) => v.impact === 'critical');
     expect(critical).toEqual([]);
   });
