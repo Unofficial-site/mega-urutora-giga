@@ -15,12 +15,12 @@
 | `public/logo.webp` | ロゴ（1000×333） | 本人のロゴ画像（運営者確認） | 埋め込み版をファイル化 | Hero ロゴ、ローダーロゴ、プリロード |
 | `public/logo-footer.webp` | ロゴ（660×251） | 同上 | 同上 | フッター、メニュー |
 | `public/rogo1.webp` / `rogo2.webp` | ロゴ（旧ファイル名） | 同上 | 2026-12-02 に再圧縮 | リポジトリ保管（現行ページからは未参照） |
-| `public/icon.webp` | フード顔アップ（1500×1500） | @mega_urtr の投稿画像（運営者確認） | なし | JSON-LD Person 画像等 |
+| `public/icon.webp` | フード顔アップ（1500×1500） | @mega_urtr の投稿画像（運営者確認） | なし | リポジトリ保管（現行ページからは未参照。JSON-LD Person の画像は ogp.jpg を使用） |
 | `public/icon-header.webp` | アイコン（240×240） | 同上（縮小版） | 埋め込み版をファイル化 | ヘッダーブランド |
 | `public/apple-touch-icon.png` | Apple touch icon（180×180） | favicon 原本から書き出し | PNG 化 | BaseLayout（apple-touch-icon） |
 | `public/favicon.ico` | ファビコン（16〜256 マルチサイズ） | ユーザー供給の本物アイコン | 2026-12-02 に PNG 圧縮エントリで再構築（421KB→151KB、画は同一） | 全ページ |
 | `public/news.webp` | NEWS 画像（900×506） | コラボ告知用画像（運営者確認） | なし | NEWS カード（2件とも） |
-| `public/newss.webp` | 画像（640×640） | 未確認（旧構成から引き継ぎ。現行 NEWS では未使用） | なし | プリフェッチリストのみ |
+| `public/newss.webp` | 画像（640×640） | 未確認（旧構成から引き継ぎ。現行 NEWS では未使用） | なし | ローダーのプリロードリスト（04-boot の IMG_LIST）のみ。画面には表示されない |
 | `public/ogp.jpg` | OGP 画像（1200×630） | サイト用に用意された画像（運営者確認） | 2026-12-02 に再圧縮（220KB→112KB） | OGP / Twitter Card |
 | `public/iriam-icon.jpg` | IRIAM アプリ公式アイコン（512×512） | App Store の公式アプリアイコン | 埋め込み版をファイル化 | LINK LIST の IRIAM アイコン（商標クレジットは GUIDELINE 参照） |
 | `public/picks-thumb-1.jpg` / `picks-thumb-2.jpg` | おすすめ動画の静的フォールバック用サムネイル（480×360） | YouTube 動画のサムネイル | なし | RECOMMENDED 静的カード（API 失敗時） |

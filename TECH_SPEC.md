@@ -2,7 +2,7 @@
 
 メガ・ウルトラギガ非公式ファンサイト（https://unofficial-site.github.io/mega-urutora-giga/）の開発者向け技術仕様です。閲覧者向けの運営方針（権利処理・表記ルール・責任の所在・プライバシー）は、サイト内の GUIDELINE「サイトの運営方針を詳しく見る」に記載しています。
 
-最終更新：2026年12月1日（Astro 構成への移行に伴い全面改訂）
+最終更新：2026年12月3日（CSP ハッシュ自動化への切り替えを反映）
 
 ## 0. 技術構成（ARCHITECTURE）
 
@@ -25,15 +25,14 @@
 - `script-src` に `'unsafe-inline'` は使用していない。スクリプトは外部ファイル化し、配信元を限定している。
 - ページ内に残る最小限のインラインスクリプト（画像パスのフォールバック処理、同意ブートストラップ、アクセス解析の初期設定、ローダーの監視処理、および構造化データ JSON-LD）については、内容の SHA-256 ハッシュを許可リストに登録する方式を採っている。
 
-#### CSP ハッシュの自動化（準備済み・切り替え待ち）
+#### CSP ハッシュの自動化（2026-12-02 切り替え完了）
 
-手計算によるハッシュ更新は漏れると画面が壊れる属人作業のため、自動化ツールを準備した。
+手計算によるハッシュ更新は漏れると画面が壊れる属人作業のため、ビルド時自動計算に切り替えた。
 
-- `tools/inject-csp-hashes.mjs`：ビルド後（`npm run build` の一部として自動実行）に、dist の HTML 内のインラインスクリプト（src を持たない `<script>` 全体。JSON-LD を含む）から SHA-256 を自動計算し、CSP メタのプレースホルダ `__INLINE_SCRIPT_HASHES__` と置き換える。プレースホルダが無い場合は何もしない。
-- `tools/check-csp-hashes.mjs`（`npm run check:csp`）：CSP に登録されたハッシュ集合と、成果物から再計算した集合の完全一致を検証する。不一致・プレースホルダ残りは非ゼロ終了する。切り替え後は CI のゲートにする。
-- **切り替え前の等価性確認で判明した現行 CSP のドリフト（2026-12-02）**：現行の手動登録 6 件のうち 1 件（`'sha256-Deb6…'`）は、Astro 化前の旧ビルドの JSON-LD（@graph）に対するハッシュで、現在の成果物のどのスクリプトにも一致しない陳腐化した登録だった。逆に、現在の JSON-LD 2 件（@graph ブロックと HISTORY の ItemList）は未登録である。実行系インラインスクリプト 4 件と FAQ の JSON-LD 1 件は正しく登録されている。
-- このため、自動生成に切り替えると集合は 6 件 → 7 件に変わる（陳腐化した 1 件が消え、未登録の JSON-LD 2 件が加わる）。実行されるスクリプトの許可範囲は変わらないが、集合が完全一致しない以上、切り替えは運営者の承認後に一括で行う。それまでの間は従来どおり、インラインスクリプトを変更したらビルド成果物からハッシュを再計算して手動で反映すること（CONTRIBUTING.md 参照）。
-- 切り替え手順（承認後）：(1) `src/layouts/BaseLayout.astro` の script-src のハッシュ列を `__INLINE_SCRIPT_HASHES__` に置き換える。(2) `npm run build` → `npm run check:csp` が成功することを確認する。(3) `.github/workflows/ci.yml` の Build 直後に `npm run check:csp` のステップを有効化する。
+- `src/layouts/BaseLayout.astro` の script-src にはプレースホルダ `__INLINE_SCRIPT_HASHES__` を置く。
+- `tools/inject-csp-hashes.mjs`：ビルド後（`npm run build` の一部として自動実行）に、dist の HTML 内のインラインスクリプト（src を持たない `<script>` 全体。JSON-LD を含む）から SHA-256 を自動計算し、プレースホルダと置き換える。プレースホルダが無い場合は何もしない。
+- `tools/check-csp-hashes.mjs`（`npm run check:csp`）：CSP に登録されたハッシュ集合と、成果物から再計算した集合の完全一致を検証する。不一致・プレースホルダ残りは非ゼロ終了する。CI（ci.yml）でもゲートとして実行される。
+- **切り替え時に判明した旧・手動登録のドリフト（2026-12-02）**：手動登録 6 件のうち 1 件（`'sha256-Deb6…'`）は、Astro 化前の旧ビルドの JSON-LD（@graph）に対するハッシュで、現在の成果物のどのスクリプトにも一致しない陳腐化した登録だった。逆に、現在の JSON-LD 2 件（@graph ブロックと HISTORY の ItemList）は未登録だった。実行系インラインスクリプト 4 件と FAQ の JSON-LD 1 件は正しく登録されていた。切り替え後の集合は 7 件（陳腐化した 1 件が消え、未登録の JSON-LD 2 件が加わる）。実行されるスクリプトの許可範囲は変わっていない。
 - インラインのイベントハンドラ属性（`onclick` 等）は全面禁止とし、すべての処理を `addEventListener` で登録している（`script-src-attr 'none'`）。
 - `style-src` の `'unsafe-inline'` は、サイト内の style 属性による指定と、X の埋め込みが動的に挿入するスタイルを許容するために残している。
 - `form-action 'none'`：当サイト自体に送信フォームは設置していない。お問い合わせは外部の Google フォームへのリンクである。
@@ -79,7 +78,7 @@
 
 ## 4. 検証・運用（VERIFICATION & OPERATIONS）
 
-- CI（`.github/workflows/ci.yml`）：ビルド、JSON-LD 検証（`tools/check-jsonld.mjs`）、リンクチェック（`tools/check-links.mjs`）、Playwright スモークテスト + axe-core チェック（`tests/smoke.spec.js`）を PR ごとに実行する。
+- CI（`.github/workflows/ci.yml`）：データ検証（`tools/validate-data.mjs`）、ビルド、CSP ハッシュ検証（`tools/check-csp-hashes.mjs`）、JSON-LD 検証（`tools/check-jsonld.mjs`）、リンクチェック（`tools/check-links.mjs`）、Playwright スモークテスト + axe-core チェック（`tests/smoke.spec.js`）を PR ごとに実行する。
 - 死活監視（`.github/workflows/uptime.yml`）：6時間ごとに公開 URL を確認し、異常時は Issue を自動作成する（重複作成は抑制）。
 - バックアップ：ソースは GitHub リポジトリが正。`.github/workflows/mirror.yml`（手動実行・シークレット未設定時はスキップ）に Codeberg へのミラー雛形を用意している。
 - 障害対応手順は RUNBOOK.md、更新フローは CONTRIBUTING.md、権利許可の記録様式は PERMISSION_MEMO.md を参照。
@@ -166,7 +165,7 @@
 | YouTube Data API キー | `src/scripts/modules/07-recommended.js` | クライアント埋め込み（ウェブサイト制限＋API 制限済み。ADR-0004） |
 | YouTube プレイリスト ID | 同上 | 公開情報 |
 | お問い合わせフォーム URL | Footer / GUIDELINE 内リンク、SECURITY.md | 公開情報 |
-| CSP ハッシュ | `src/layouts/BaseLayout.astro` | 公開情報（計算値） |
+| CSP ハッシュ | ビルド時に自動生成（プレースホルダは `src/layouts/BaseLayout.astro`、生成は `tools/inject-csp-hashes.mjs`） | 公開情報（計算値） |
 
 - 環境別（本番/プレビュー）で変わる値は持たない。プレビューは本番と同じ設定でビルドし、計測への影響は同意操作をしないことで避ける（CONTRIBUTING のリリース前チェックリスト参照）。
 - ローテーション手順: YouTube API キーは Google Cloud Console で新しいキーを発行 → 参照元・API 制限を設定 → コード内の値を差し替え → PR で反映 → 旧キーを削除。漏洩時は即時に旧キーを無効化し、同手順で差し替える。
@@ -211,12 +210,12 @@
 | GitHub Pages 帯域 | 無料枠（月間帯域の目安内） | 帯域警告が出たら画像のさらなる軽量化/CDN 検討 |
 | GitHub Actions 実行分数 | CI/デプロイ/監視で月数百分の見込み | 実行分数の上限警告が出たら、CI のパス条件（docs のみの変更でテストを省略する等）を導入する |
 | YouTube Data API クォータ | 既定クォータ内で1日数回程度の取得（クライアント側取得のため訪問者数に比例） | クォータ超過が常態化したら取得方式を再検討する（ADR-0004 の再検討条件） |
-| 独自ドメイン | 未取得（github.io で運用） | 取得時は第19章の方針に従う |
+| 独自ドメイン | 取得済み（2026-12-03、XServerドメイン）。配信は github.io のまま、有効化は未実施 | 有効化時は第19章の方針に従う |
 
 ## 19. ドメイン・DNS・証明書（DOMAIN）
 
 - 現行: `unofficial-site.github.io`（GitHub Pages のドメイン）。証明書は GitHub Pages が自動発行・自動更新する。確認観点: 公開 URL が HTTPS で警告なく開けること（月次巡回で確認）。
-- 将来の独自ドメイン（megaurtr-fan.com、取得手続き中）を取得した場合の管理方針:
+- 将来の独自ドメイン（megaurtr-fan.com、2026-12-03 に XServerドメインで取得済み）を有効化する場合の管理方針:
   - DNS は GitHub Pages の手順に従う（apex は A レコード ×4: 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153、www は CNAME → unofficial-site.github.io）。これは計画値であり、設定時に GitHub の公式手順で再確認する。
   - 証明書の発行が終わるまで DNS プロキシは OFF にし、発行後に Enforce HTTPS を有効化する。
   - 切り戻し: DNS を github.io 側に戻し、リポジトリのカスタムドメイン設定を外す。旧 URL（github.io）は自動で新ドメインへリダイレクトされる（逆も同様の考え方）。

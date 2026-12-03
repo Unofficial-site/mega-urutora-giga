@@ -39,7 +39,6 @@
   // Consent choices (the grant itself is applied by 17-consent-banner;
   // the "granted" event is sent right after consent update so it is measurable)
   function onConsent(value){
-    try { window.localStorage.setItem(KEY + "-event", value); } catch (e) {}
     if (value === "granted" && typeof window.gtag === "function") {
       window.gtag("event", "consent_choice", { choice: "granted" });
     }

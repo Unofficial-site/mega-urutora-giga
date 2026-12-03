@@ -24,7 +24,7 @@
 ## 注意事項
 
 - **事実の追加は出典を確認してから**。日付・実績・リンク先は、本人の公式ポストや公式発表で裏付けが取れたものだけを載せます。推測で URL を作らないでください。
-- **インラインスクリプトを変更したら CSP ハッシュを再計算**してください。`src/layouts/BaseLayout.astro` の CSP（script-src）には、ページ内のインラインスクリプト（altPath / 同意ブートストラップ / gtag 設定 / JSON-LD / ローダー監視）の SHA-256 ハッシュを登録しています。内容が1文字でも変わると該当スクリプトがブロックされます。再計算は、ビルド後の `dist/index.html` から各インラインスクリプトを取り出して SHA-256（Base64）を求めます。なお、ハッシュの自動生成・検証ツール（`tools/inject-csp-hashes.mjs` / `npm run check:csp`）は準備済みですが、現行 CSP の登録集合と自動生成集合に差分（陳腐化した登録1件・未登録の JSON-LD 2件）があるため、切り替えは運営者の承認後です（TECH_SPEC.md の CSP 節参照）。それまでは手動再計算を続けてください。
+- **インラインスクリプトを変更したら `npm run check:csp` で確認**してください。`src/layouts/BaseLayout.astro` の CSP（script-src）にはプレースホルダ `__INLINE_SCRIPT_HASHES__` が置かれ、ビルド時に `tools/inject-csp-hashes.mjs` がページ内のインラインスクリプト（altPath / 同意ブートストラップ / gtag 設定 / JSON-LD / ローダー監視）の SHA-256 ハッシュを自動計算して差し替えます。手計算は不要です。`npm run check:csp` が、登録集合と再計算集合の一致を検証します（CI でもゲートとして実行されます）。
 - **画像ファイルは `public/` に置く**。Actions デプロイでは `dist/` のみが公開されます。
 - 「非公式ファンサイト」の明示と権利表記（Images & Characters © 321.inc / © 2026 Koqi）は変更しないでください。
 - YouTube Data API のキーは、ウェブサイト制限＋API 制限を付けたうえでクライアント側に埋め込む現行方式を維持します（運営者の決定事項）。

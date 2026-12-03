@@ -1,7 +1,8 @@
 // Checks that local references (href/src) in dist/index.html resolve to
 // files inside dist/. External URLs and data URIs are skipped.
-// Image assets that live in the repository root (pending migration into
-// public/) are reported as warnings, everything else as errors.
+// Image assets that fail to resolve are reported as warnings (the
+// altPath fallback in BaseLayout can still rescue root-relative image
+// paths at runtime), everything else as errors.
 import { readFile, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

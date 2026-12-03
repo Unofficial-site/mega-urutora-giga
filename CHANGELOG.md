@@ -2,6 +2,14 @@
 
 形式は Keep a Changelog に準じます。バージョンは `vYYYY.MM.DD` のタグ規則（CONTRIBUTING 参照）。
 
+## [v2026.12.03] - 2026-12-03
+
+### 変更（内部構造・見た目の変更なし）
+- CSP ハッシュを手動登録からビルド時自動計算へ切り替え（BaseLayout のプレースホルダ化、`tools/inject-csp-hashes.mjs`）。切り替え時に旧登録のドリフトを是正（陳腐化した登録1件を除去、未登録だった JSON-LD 2件を追加。集合は6件→7件、実行スクリプトの許可範囲は不変）。CI（ci.yml）に `check:csp` ゲートを有効化
+- リポジトリ直下の移行前ファイル（旧 index.html / app.js / style.css / data.js と旧画像の複製、計19件・約7.7MB）を削除。削除前の状態は保管ブランチ `legacy-pre-astro-2026-12-02` に保持
+- 変更管理ルールを CONTRIBUTING に明記（コード変更はブランチ＋PR＋CI必須、コンテンツ更新は検証全通過を条件に直プッシュ可）
+- 収益化・広告掲載の禁止を PERMISSION_MEMO（条件・制約）と CONTRIBUTING（禁止事項）に明記
+
 ## [v2026.12.02] - 2026-12-02
 
 ### 変更（内部構造・見た目の変更なし）
@@ -19,6 +27,10 @@
 - robots.txt に AI 学習クローラーの拒否方針を明記（検索インデックスは許可）
 - 構造化データに HISTORY の ItemList を追加
 - ドキュメント: TECH_SPEC / RUNBOOK / CONTRIBUTING の拡充、SECURITY.md、ANALYTICS.md、ASSETS.md、OUTSOURCING.md、ACCOUNT_RECOVERY.md、docs/adr/、docs/tone-and-manner.md、docs/a11y-checklist.md、Dependabot 設定、PR プレビュー用ワークフロー雛形
+
+### 修正
+- 動画フォールバックの誤判定を修正: 到達可否の判定先を YouTube の `/generate_204` への no-cors fetch に変更（従来の favicon プローブは Safari の ICO デコード不可と、ブラウザが `/favicon.ico` への fetch を落とす仕様のため誤判定していた）。CSP の connect-src に www.youtube.com を追加
+- ローダーからヒーロー表示への遷移時のカクつきを軽減: ヒーローの常時アニメーションを導入演出の完了後に開始し、立ち絵のフィルタ結果をレイヤーにキャッシュ
 
 ### 文言（表現の明確化のみ・2件）
 - X 埋め込みフォールバック: 「埋め込み表示を読み込めない場合は、」→「ポストの埋め込みを読み込めませんでした。」

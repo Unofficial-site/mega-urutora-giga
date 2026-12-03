@@ -43,8 +43,12 @@
       try {
         core.perf.lcp = Math.round(lcp);
         core.perf.cls = Math.round(cls * 1000) / 1000;
-        if (typeof window.gtag === "function") {
-          window.gtag("event", "web_vitals", {
+        // Route through MegaAnalytics so the consent gate applies
+        // (ANALYTICS.md: nothing is sent before consent). MegaAnalytics
+        // is defined by 18-analytics, which loads after this module;
+        // report() only runs seconds after window load, so it exists.
+        if (window.MegaAnalytics) {
+          window.MegaAnalytics.send("web_vitals", {
             lcp_ms: core.perf.lcp,
             cls: core.perf.cls,
             ttfb_ms: core.perf.ttfb || 0,

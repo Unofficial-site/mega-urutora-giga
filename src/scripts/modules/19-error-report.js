@@ -2,7 +2,7 @@
    - Captures window errors / unhandled rejections with page + environment.
    - Keeps a local ring buffer (localStorage "site-errors", max 20) for
      on-device diagnosis; nothing leaves the device before consent.
-   - After analytics consent, reports a sampled "client_error" GA4 event
+   - After analytics consent, reports each "client_error" GA4 event
      via window.MegaAnalytics (which itself re-checks consent). */
 (function(){
   "use strict";
