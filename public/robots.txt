@@ -30,4 +30,4 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
-Sitemap: https://unofficial-site.github.io/mega-urutora-giga/sitemap.xml
+Sitemap: https://megaurtr-fan.com/sitemap.xml
