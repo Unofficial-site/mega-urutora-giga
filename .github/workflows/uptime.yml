@@ -16,7 +16,7 @@ jobs:
       - name: Fetch the public URL
         id: fetch
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://unofficial-site.github.io/mega-urutora-giga/)
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://megaurtr-fan.com/)
           echo "HTTP status: $code"
           echo "status=$code" >> "$GITHUB_OUTPUT"
           test "$code" = "200"
@@ -44,7 +44,7 @@ jobs:
               body: [
                 '定期死活監視（uptime ワークフロー）が公開URLの異常を検知しました。',
                 '',
-                '- 対象: https://unofficial-site.github.io/mega-urutora-giga/',
+                '- 対象: https://megaurtr-fan.com/',
                 `- 検知時刻: ${new Date().toISOString()}`,
                 `- HTTP ステータス: ${{ steps.fetch.outputs.status || '取得失敗' }}`,
                 '',
