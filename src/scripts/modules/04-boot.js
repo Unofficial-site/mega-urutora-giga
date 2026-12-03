@@ -1,7 +1,7 @@
 (function(){
   "use strict";
   
-  var reduced = false;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasGsap = function(){ return typeof window.gsap !== "undefined"; };
 
   
