@@ -2,7 +2,7 @@
   "use strict";
   var rail = document.getElementById("filmRail");
   if (!rail || !("fetch" in window)) return;
-  var API_KEY = "AIzaSyBrx0oefuWM4Xr-UVNJ8BxUKRQwd69iVLw";
+  var API_KEY = "AIzaSyAUMqNJkYkB4LSK_5a2W_0szX6hW49ONRI";
   var PLAYLIST_ID = "PLLMULpTQYni0";
   var API_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
     + "?part=snippet&maxResults=10"
