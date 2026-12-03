@@ -25,6 +25,12 @@ jobs:
         run: npm run check:data
       - name: Build
         run: npm run build
+      - name: Verify CSP hashes
+        run: npm run check:csp
+      - name: Validate JSON-LD
+        run: npm run check:jsonld
+      - name: Check local links in dist
+        run: npm run check:links
       - name: Install Playwright (Chromium + WebKit)
         run: npx playwright install --with-deps chromium webkit
       - name: Tests (incl. visual regression)
