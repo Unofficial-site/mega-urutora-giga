@@ -14,7 +14,7 @@
       entries.forEach(function(e){ if (e.isIntersecting) { load(); io.disconnect(); } });
     }, { rootMargin: "800px 0px" });
     io.observe(target);
+  } else {
+    load();
   }
-  window.addEventListener("load", function(){ setTimeout(load, 3500); });
-  setTimeout(load, 6000);
 })();
