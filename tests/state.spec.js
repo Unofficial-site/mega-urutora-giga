@@ -26,6 +26,7 @@ test.describe('state and browser history', () => {
 
   test('costume selection is transient (resets to 01 on reload)', async ({ page }) => {
     await page.goto('');
+    await expect(page.locator('body.loaded')).toBeAttached({ timeout: 15_000 });
     await page.locator('#costumeTab1').click();
     await expect(page.locator('#stageNo')).toHaveText('02');
     await page.reload();

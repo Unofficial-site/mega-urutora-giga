@@ -23,7 +23,7 @@
 | `public/newss.webp` | 画像（640×640） | 未確認（旧構成から引き継ぎ。現行 NEWS では未使用） | なし | ローダーのプリロードリスト（04-boot の IMG_LIST）のみ。画面には表示されない |
 | `public/ogp.jpg` | OGP 画像（1200×630） | サイト用に用意された画像（運営者確認） | 2026-12-02 に再圧縮（220KB→112KB） | OGP / Twitter Card |
 | `public/iriam-icon.jpg` | IRIAM アプリ公式アイコン（512×512） | App Store の公式アプリアイコン | 埋め込み版をファイル化 | LINK LIST の IRIAM アイコン（商標クレジットは GUIDELINE 参照） |
-| `public/picks-thumb-1.jpg` / `picks-thumb-2.jpg` | おすすめ動画の静的フォールバック用サムネイル（480×360） | YouTube 動画のサムネイル | なし | RECOMMENDED 静的カード（API 失敗時） |
+| `public/picks-thumb-1.webp` / `picks-thumb-2.jpg` | おすすめ動画の静的フォールバック用サムネイル（480×360） | YouTube 動画のサムネイル | なし | RECOMMENDED 静的カード（API 失敗時） |
 
 ## ルール
 

@@ -1,6 +1,6 @@
 # 技術仕様書（TECH_SPEC）
 
-メガ・ウルトラギガ非公式ファンサイト（https://unofficial-site.github.io/mega-urutora-giga/）の開発者向け技術仕様です。閲覧者向けの運営方針（権利処理・表記ルール・責任の所在・プライバシー）は、サイト内の GUIDELINE「サイトの運営方針を詳しく見る」に記載しています。
+メガ・ウルトラギガ非公式ファンサイト（https://megaurtr-fan.com/）の開発者向け技術仕様です。閲覧者向けの運営方針（権利処理・表記ルール・責任の所在・プライバシー）は、サイト内の GUIDELINE「サイトの運営方針を詳しく見る」に記載しています。
 
 最終更新：2026年12月3日（CSP ハッシュ自動化への切り替えを反映）
 
@@ -210,17 +210,17 @@
 | GitHub Pages 帯域 | 無料枠（月間帯域の目安内） | 帯域警告が出たら画像のさらなる軽量化/CDN 検討 |
 | GitHub Actions 実行分数 | CI/デプロイ/監視で月数百分の見込み | 実行分数の上限警告が出たら、CI のパス条件（docs のみの変更でテストを省略する等）を導入する |
 | YouTube Data API クォータ | 既定クォータ内で1日数回程度の取得（クライアント側取得のため訪問者数に比例） | クォータ超過が常態化したら取得方式を再検討する（ADR-0004 の再検討条件） |
-| 独自ドメイン | 取得済み（2026-12-03、XServerドメイン）。配信は github.io のまま、有効化は未実施 | 有効化時は第19章の方針に従う |
+| 独自ドメイン | 有効化済み（2026-12-03、XServerドメイン）。https://megaurtr-fan.com/ で配信中 | 失効・証明書異常が出たら第19章の切り戻し手順 |
 
 ## 19. ドメイン・DNS・証明書（DOMAIN）
 
-- 現行: `unofficial-site.github.io`（GitHub Pages のドメイン）。証明書は GitHub Pages が自動発行・自動更新する。確認観点: 公開 URL が HTTPS で警告なく開けること（月次巡回で確認）。
-- 将来の独自ドメイン（megaurtr-fan.com、2026-12-03 に XServerドメインで取得済み）を有効化する場合の管理方針:
-  - DNS は GitHub Pages の手順に従う（apex は A レコード ×4: 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153、www は CNAME → unofficial-site.github.io）。これは計画値であり、設定時に GitHub の公式手順で再確認する。
-  - 証明書の発行が終わるまで DNS プロキシは OFF にし、発行後に Enforce HTTPS を有効化する。
+- 現行: `megaurtr-fan.com`（2026-12-03 に XServerドメインで取得し、同日有効化）。証明書は GitHub Pages が自動発行・自動更新する。確認観点: 公開 URL が HTTPS で警告なく開けること（月次巡回で確認）。旧 URL（https://unofficial-site.github.io/mega-urutora-giga/）は GitHub Pages の仕様で新ドメインへ 301 リダイレクトされる。
+- 独自ドメイン（megaurtr-fan.com）の管理方針:
+  - DNS は XServerドメインで管理（apex は A レコード ×4: 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153、www は CNAME → unofficial-site.github.io、ネームサーバーは ns1〜3.xdomain.ne.jp）。設定済み（2026-12-03）。
+  - Enforce HTTPS は有効化済み。メールは iCloud+ カスタムドメイン（MX/SPF/DKIM/所有確認 TXT を同 DNS に設定済み、アドレスは info@megaurtr-fan.com）。
   - 切り戻し: DNS を github.io 側に戻し、リポジトリのカスタムドメイン設定を外す。旧 URL（github.io）は自動で新ドメインへリダイレクトされる（逆も同様の考え方）。
-  - ドメインの更新期限は、失効の1か月前に確認する運用とし、月次レポートの棚卸し項目に入れる。
-  - ドメインが有効化されたら、YouTube API キーのウェブサイト制限に新ドメインを追加する（追加しないと RECOMMENDED がフォールバック表示になる）。
+  - ドメインの更新期限（2027-12-03、支払期限 2027-11-03）は、失効の1か月前に確認する運用とし、月次レポートの棚卸し項目に入れる。
+  - YouTube API キーのウェブサイト制限に新ドメイン（https://megaurtr-fan.com）を追加する（追加しないと RECOMMENDED がフォールバック表示になる）。
 
 ## 20. 規約確認チェックリスト（PLATFORM TERMS）
 

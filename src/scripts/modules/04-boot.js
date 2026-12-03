@@ -343,7 +343,7 @@
 
   
   var costumes = [
-    { src:"costume1.webp", no:"01", alt:"メガ・ウルトラギガ 衣装1の立ち絵", w:1510, h:2777 },
+    { src:"costume1.webp", no:"01", alt:"メガ・ウルトラギガ 衣装1の立ち絵", w:1200, h:2207 },
     { src:"costume2.webp", no:"02", alt:"メガ・ウルトラギガ 衣装2の立ち絵", w:1000, h:1840 },
     { src:"costume3.webp", no:"03", alt:"メガ・ウルトラギガ 衣装3の立ち絵", w:1000, h:1839 }
   ];

@@ -5,7 +5,7 @@
 当サイトの脆弱性にお気づきの場合は、サイト内のお問い合わせフォーム（フッターのリンク）からご連絡ください。GitHub の公開 Issue への詳細な脆弱性情報の投稿はお控えください。
 
 - 窓口: お問い合わせフォーム（https://forms.gle/FDXiHb7BjvocTFKm9）
-- 対象範囲: 本リポジトリのソースコードと、公開サイト（https://unofficial-site.github.io/mega-urutora-giga/）の配信内容
+- 対象範囲: 本リポジトリのソースコードと、公開サイト（https://megaurtr-fan.com/）の配信内容
 - 対象外: GitHub / Google / X / YouTube など外部サービス自体の脆弱性（各提供元へご報告ください）
 
 ## 対応方針

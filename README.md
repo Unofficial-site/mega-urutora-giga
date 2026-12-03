@@ -2,7 +2,7 @@
 
 321.inc 所属の猫系ストリーマー「メガ・ウルトラギガ」の**非公式ファンサイト**です。本人およびマネージャーの許可を得て、個人（Koqi）が運営しています。公式サイトではありません。
 
-- 公開 URL: https://unofficial-site.github.io/mega-urutora-giga/
+- 公開 URL: https://megaurtr-fan.com/
 - 画像・キャラクターの権利: 321.inc および各権利者に帰属します（サイト制作物については © 2026 Koqi）。
 
 ## サイトの目的と指標
