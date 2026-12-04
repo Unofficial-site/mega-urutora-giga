@@ -550,6 +550,7 @@
     box-shadow:var(--shadow-hard-8); display:grid; grid-template-columns:1fr;
   }
   @media (min-width:640px){ .news-card{ grid-template-columns:240px 1fr; } }
+  @media (min-width:640px){ .news-card.news-card--noimg{ grid-template-columns:1fr; } }
   .news-card .news-img{ border-bottom:1.5px solid var(--line-strong); background:var(--hero-plate); overflow:hidden; }
   @media (min-width:640px){ .news-card .news-img{ border-bottom:none; border-right:1.5px solid var(--line-strong); } }
   .news-card .news-img img{ width:100%; height:100%; min-height:170px; object-fit:cover; display:block; }
