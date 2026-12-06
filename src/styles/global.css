@@ -1615,6 +1615,10 @@
 
 /* embed fallbacks / guide doc */
 .x-embed{ min-height:360px; }
+@media (min-width:960px){
+  .x-panel{ display:flex; flex-direction:column; }
+  .x-panel .x-embed{ flex:1 1 auto; min-height:0; box-sizing:border-box; overflow-y:auto; }
+}
 .x-fallback-note{ margin:12px 2px 2px; font-size:13px; line-height:1.9; color:var(--ink-soft); }
 .x-fallback-note a, .video-fallback-note a{ color:var(--ink); font-weight:700; text-decoration:underline; }
 .video-fallback-note{ margin:12px 2px 0; font-size:13px; line-height:1.9; color:var(--ink-soft); }
