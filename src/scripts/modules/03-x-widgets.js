@@ -1,6 +1,19 @@
 (function(){
   "use strict";
   var done = false;
+  /* McDonald's ban countdown: 148 days starting 2026-12-06 (JST), -1 per day */
+  var macEl = document.getElementById("macBanLeft");
+  if (macEl) {
+    try {
+      var macParts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-");
+      var macToday = Date.UTC(+macParts[0], +macParts[1] - 1, +macParts[2]);
+      var macDiff = Math.round((macToday - Date.UTC(2026, 11, 6)) / 86400000);
+      var macLeft = 148 - macDiff;
+      if (macLeft < 0) macLeft = 0;
+      if (macLeft > 148) macLeft = 148;
+      macEl.textContent = String(macLeft);
+    } catch (e) {}
+  }
   /* X panel: match the NEWS list height; scroll the embed inside (desktop only) */
   var xList = document.querySelector(".news-list");
   var xEmbed = document.querySelector(".x-embed");
