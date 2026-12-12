@@ -8,9 +8,9 @@
       var macParts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-");
       var macToday = Date.UTC(+macParts[0], +macParts[1] - 1, +macParts[2]);
       var macDiff = Math.round((macToday - Date.UTC(2026, 11, 6)) / 86400000);
-      var macLeft = 148 - macDiff;
+      var macLeft = 147 - macDiff;
       if (macLeft < 0) macLeft = 0;
-      if (macLeft > 148) macLeft = 148;
+      if (macLeft > 147) macLeft = 147;
       macEl.textContent = String(macLeft);
     } catch (e) {}
   }
