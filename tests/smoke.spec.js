@@ -12,14 +12,14 @@ test.describe('fan site smoke', () => {
     await expect(page.locator('#timeline .tl-item')).toHaveCount(10);
   });
 
-  test('history archive: 48 items, 43 X links, category filter', async ({ page }) => {
+  test('history archive: 49 items, 44 X links, category filter', async ({ page }) => {
     await page.goto('');
     await page.locator('#historyAllBtn').click();
     await expect(page.locator('#historyArchive')).toHaveAttribute('aria-hidden', 'false');
-    await expect(page.locator('#archiveTimeline .tl-item')).toHaveCount(48);
+    await expect(page.locator('#archiveTimeline .tl-item')).toHaveCount(49);
     await expect(
       page.locator('#archiveTimeline a[href*="x.com/mega_urtr/status/"]'),
-    ).toHaveCount(43);
+    ).toHaveCount(44);
     await page.locator('[data-ha-filter="rank"]').click();
     await expect(
       page.locator('#archiveTimeline .tl-item:visible'),
