@@ -4,7 +4,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
-    "@playwright/test": "^1.49.0"
+    "@playwright/test": "^1.66.0"
   },
   "name": "mega-urutora-giga-fansite",
   "private": true,
