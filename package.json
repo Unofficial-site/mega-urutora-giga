@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
